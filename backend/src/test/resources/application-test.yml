@@ -14,6 +14,8 @@ spring:
 app:
   security:
     csrf-enabled: false
+  demo:
+    seed-enabled: false
 
 OWNER_EMAIL: admin@teste.local
 OWNER_PASSWORD: senha-de-teste-123

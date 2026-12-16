@@ -7,8 +7,8 @@ import com.salaoclinica.agendamento.web.RecursoNaoEncontradoException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Clock;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
@@ -20,7 +20,6 @@ import java.util.Map;
 public class BloqueioService {
 
     private static final int LIMITE_MOTIVO = 200;
-    private static final ZoneId FUSO_HORARIO = ZoneId.of("America/Sao_Paulo");
     private static final String MENSAGEM_NAO_ENCONTRADO = "Bloqueio não encontrado.";
     private static final String MENSAGEM_MOTIVO_OBRIGATORIO = "Informe o motivo do bloqueio.";
     private static final String MENSAGEM_MOTIVO_TAMANHO =
@@ -39,10 +38,15 @@ public class BloqueioService {
 
     private final BloqueioRepository repositorio;
     private final ProfissionalService profissionalService;
+    private final Clock relogio;
 
-    public BloqueioService(BloqueioRepository repositorio, ProfissionalService profissionalService) {
+    public BloqueioService(
+            BloqueioRepository repositorio,
+            ProfissionalService profissionalService,
+            Clock relogio) {
         this.repositorio = repositorio;
         this.profissionalService = profissionalService;
+        this.relogio = relogio;
     }
 
     @Transactional(readOnly = true)
@@ -118,7 +122,7 @@ public class BloqueioService {
     }
 
     private void validarDatas(LocalDateTime inicio, LocalDateTime fim) {
-        LocalDateTime agora = LocalDateTime.now(FUSO_HORARIO);
+        LocalDateTime agora = LocalDateTime.now(relogio);
         Map<String, String> erros = new LinkedHashMap<>();
         if (!fim.isAfter(agora)) {
             erros.put("fim", MENSAGEM_FIM_NO_PASSADO);

@@ -15,9 +15,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
@@ -26,7 +26,6 @@ import java.util.List;
 @Service
 public class AgendamentoService {
 
-    private static final ZoneId FUSO_HORARIO = ZoneId.of("America/Sao_Paulo");
     private static final String MENSAGEM_NAO_ENCONTRADO = "Agendamento não encontrado.";
     private static final String MENSAGEM_FORMATO_DATA_HORA =
             "Informe a data e hora no formato AAAA-MM-DDTHH:mm.";
@@ -54,6 +53,7 @@ public class AgendamentoService {
     private final ClienteService clienteService;
     private final HorarioTrabalhoService horarioTrabalhoService;
     private final BloqueioService bloqueioService;
+    private final Clock relogio;
 
     public AgendamentoService(
             AgendamentoRepository repositorio,
@@ -61,13 +61,15 @@ public class AgendamentoService {
             ServicoService servicoService,
             ClienteService clienteService,
             HorarioTrabalhoService horarioTrabalhoService,
-            BloqueioService bloqueioService) {
+            BloqueioService bloqueioService,
+            Clock relogio) {
         this.repositorio = repositorio;
         this.profissionalService = profissionalService;
         this.servicoService = servicoService;
         this.clienteService = clienteService;
         this.horarioTrabalhoService = horarioTrabalhoService;
         this.bloqueioService = bloqueioService;
+        this.relogio = relogio;
     }
 
     @Transactional(readOnly = true)
@@ -191,7 +193,7 @@ public class AgendamentoService {
             LocalDateTime inicio,
             LocalDateTime fim,
             Long ignoradoId) {
-        LocalDateTime agora = LocalDateTime.now(FUSO_HORARIO);
+        LocalDateTime agora = LocalDateTime.now(relogio);
         if (!inicio.isAfter(agora)) {
             throw new DadosInvalidosException("inicio", MENSAGEM_INICIO_NO_PASSADO);
         }

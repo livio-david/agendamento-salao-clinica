@@ -38,6 +38,8 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Identidade visual** — padrão de aparência centralizado em `frontend/src/styles/tema.css`, com fundo off-white, cards brancos arredondados, barra lateral escura em verde-petróleo, destaque único terracota e tipografia do sistema.
 
+**Dados de demonstração (seed demo)** — catálogo fictício criado na inicialização apenas com `DEMO_SEED=true`, relativo ao dia atual e registrado em `demo_seed_registro`; é idempotente, nunca altera dados reais e recusa execução em banco com dados não demonstrativos.
+
 ## How to use this file
 
 - Define each core entity and the relationships between them (what is distinct from what, and why).

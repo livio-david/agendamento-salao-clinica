@@ -81,6 +81,26 @@ commitadas. O Spring Boot lê variáveis do processo, não o arquivo `.env`.
 | `OWNER_EMAIL` | — (obrigatório) | E-mail do dono para login |
 | `OWNER_PASSWORD` | — (obrigatório) | Senha do dono; mínimo de 10 caracteres |
 | `SESSION_COOKIE_SECURE` | `false` | Marca o cookie de sessão como `Secure`; `true` com HTTPS |
+| `DEMO_SEED` | `false` | Prepara dados fictícios de demonstração ao iniciar; exige banco sem dados reais |
+
+## Dados de demonstração
+
+Com `DEMO_SEED=true`, o backend prepara ao iniciar um salão fictício completo: 3 profissionais, 6 serviços,
+8 clientes, expediente de segunda a sábado em dois turnos, 1 bloqueio e agendamentos na semana atual e na
+próxima, incluindo 1 cancelado. As datas são relativas ao dia atual.
+
+```powershell
+# PowerShell
+$env:DEMO_SEED="true"
+mvn.cmd -f backend/pom.xml spring-boot:run
+```
+
+Em Bash: `DEMO_SEED=true mvn -f backend/pom.xml spring-boot:run`. O padrão é `false`.
+
+O seed é idempotente: reiniciar com a flag ligada reaproveita a base demo e atualiza apenas bloqueio e
+agendamentos demo, sem duplicar. Se o banco já tiver qualquer dado real, o backend recusa executar o seed e
+preserva tudo. Em domingos ou após o fim do expediente de sábado, a semana atual pode ficar sem agendamentos
+futuros; a próxima semana é preenchida.
 
 ## Autenticação do dono
 
@@ -129,4 +149,4 @@ Endpoint de status: `GET http://localhost:8080/api/status` retorna
 
 - [Backlog](docs/backlog/BACKLOG.md) · [Glossário](GLOSSARY.md)
 - [ADR-0001 — Stack](docs/decisions/adr/0001-technology-stack.md) · [ADR-0002 — Exclusão lógica](docs/decisions/adr/0002-exclusao-logica-cadastros.md)
-- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md)
+- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md) · [07](docs/specs/07-dados-demonstracao.md)
