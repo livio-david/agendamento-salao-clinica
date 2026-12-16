@@ -14,6 +14,7 @@ type FormFieldProps = {
   type?: 'text' | 'email' | 'number' | 'textarea' | 'select' | 'time' | 'date' | 'datetime-local'
   options?: OpcaoCampo[]
   required?: boolean
+  autoFocus?: boolean
   placeholder?: string
   step?: string
   min?: string
@@ -28,6 +29,7 @@ export function FormField({
   type = 'text',
   options,
   required,
+  autoFocus,
   placeholder,
   step,
   min,
@@ -38,6 +40,7 @@ export function FormField({
     name,
     value,
     required,
+    autoFocus,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': error ? `${id}-erro` : undefined,
   }

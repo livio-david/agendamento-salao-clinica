@@ -7,6 +7,7 @@ import {
   horaLocalAgora,
   mensagemDiaSemAgendamentos,
 } from '../shared/dataHora'
+import { EstadoVazio } from './EstadoVazio'
 import { iniciaisDoCliente } from '../shared/iniciais'
 import { StatusBadge } from './StatusBadge'
 import { WhatsAppButton } from './WhatsAppButton'
@@ -43,7 +44,13 @@ export function AgendaTable({
   }
 
   if (agendamentos.length === 0) {
-    return <p className="empty-state">{mensagemDiaSemAgendamentos(data)}</p>
+    return (
+      <EstadoVazio
+        variante="agenda"
+        mensagem={mensagemDiaSemAgendamentos(data)}
+        dica="Crie um novo agendamento no formulário ou escolha outra data."
+      />
+    )
   }
 
   const posicaoAgora = agendamentos.findIndex(

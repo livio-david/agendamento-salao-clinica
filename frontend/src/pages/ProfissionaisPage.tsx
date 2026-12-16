@@ -1,14 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { criarApiHorariosTrabalho } from '../api/horariosTrabalho'
 import {
   profissionaisApi,
   type Profissional,
   type ProfissionalFormulario,
 } from '../api/profissionais'
 import { CadastroForm } from '../components/CadastroForm'
-import { CadastroTable, type ColunaTabela } from '../components/CadastroTable'
+import { CartaoCadastro } from '../components/CartaoCadastro'
 import { ErroBanner } from '../components/ErroBanner'
+import { EstadoVazio } from '../components/EstadoVazio'
 import { FormField } from '../components/FormField'
 import { useCadastro } from '../hooks/useCadastro'
+import { corDoProfissional } from '../shared/cores'
+import { resumirExpediente } from '../shared/expediente'
+import { iniciaisDoNome } from '../shared/iniciais'
 import { ProfissionalExpedientePage } from './ProfissionalExpedientePage'
 
 const FORMULARIO_VAZIO: ProfissionalFormulario = {
@@ -25,24 +30,51 @@ const paraFormulario = (profissional: Profissional): ProfissionalFormulario => (
 
 const rotuloItem = (profissional: Profissional) => profissional.nome
 
-const colunas: ColunaTabela<Profissional>[] = [
-  { chave: 'nome', titulo: 'Nome', render: (profissional) => profissional.nome },
-  { chave: 'telefone', titulo: 'Telefone', render: (profissional) => profissional.telefone },
-  {
-    chave: 'especialidade',
-    titulo: 'Especialidade',
-    render: (profissional) => profissional.especialidade ?? '—',
-  },
-]
+const EXPEDIENTE_INDISPONIVEL = 'Expediente indisponível'
+const EXPEDIENTE_CARREGANDO = 'Carregando expediente...'
 
 export function ProfissionaisPage() {
   const [profissionalEmExpediente, setProfissionalEmExpediente] = useState<Profissional | null>(null)
+  const [expedientes, setExpedientes] = useState<Record<number, string>>({})
   const cadastro = useCadastro({
     api: profissionaisApi,
     formularioInicial: FORMULARIO_VAZIO,
     paraFormulario,
     rotuloItem,
   })
+
+  useEffect(() => {
+    let ativo = true
+    const ids = cadastro.itens.map((profissional) => profissional.id)
+    setExpedientes({})
+    if (ids.length === 0) {
+      return
+    }
+
+    Promise.all(
+      ids.map(async (id) => {
+        try {
+          const horarios = await criarApiHorariosTrabalho(id).listar()
+          return [id, resumirExpediente(horarios)] as const
+        } catch {
+          return [id, EXPEDIENTE_INDISPONIVEL] as const
+        }
+      }),
+    ).then((entradas) => {
+      if (!ativo) {
+        return
+      }
+      const mapa: Record<number, string> = {}
+      for (const [id, resumo] of entradas) {
+        mapa[id] = resumo
+      }
+      setExpedientes(mapa)
+    })
+
+    return () => {
+      ativo = false
+    }
+  }, [cadastro.itens])
 
   if (profissionalEmExpediente) {
     return (
@@ -106,17 +138,64 @@ export function ProfissionaisPage() {
 
         <div className="cadastro-list">
           <h2>Profissionais cadastrados</h2>
-          <CadastroTable
-            itens={cadastro.itens}
-            colunas={colunas}
-            carregando={cadastro.carregando}
-            mensagemVazia="Nenhum profissional cadastrado ainda. Use o formulário para adicionar o primeiro."
-            onEditar={cadastro.iniciarEdicao}
-            onExcluir={cadastro.excluir}
-            acoesExtras={[
-              { rotulo: 'Expediente', onAcionar: setProfissionalEmExpediente },
-            ]}
-          />
+          {cadastro.carregando ? (
+            <p className="empty-state">Carregando...</p>
+          ) : cadastro.itens.length === 0 ? (
+            <EstadoVazio
+              variante="profissionais"
+              mensagem="Nenhum profissional cadastrado ainda."
+              dica="Use o formulário para adicionar o primeiro profissional."
+            />
+          ) : (
+            <div className="cadastro-cards">
+              {cadastro.itens.map((profissional) => (
+                <CartaoCadastro
+                  key={profissional.id}
+                  avatar={iniciaisDoNome(profissional.nome)}
+                  corAvatar={corDoProfissional(profissional.id)}
+                  titulo={profissional.nome}
+                  subtitulo={profissional.especialidade ?? 'Especialidade não informada'}
+                  detalhes={
+                    <>
+                      <p className="cadastro-card-dado">
+                        <span>Telefone</span>
+                        {profissional.telefone}
+                      </p>
+                      <p className="cadastro-card-dado">
+                        <span>Expediente</span>
+                        {expedientes[profissional.id] ?? EXPEDIENTE_CARREGANDO}
+                      </p>
+                    </>
+                  }
+                  acoes={
+                    <>
+                      <button
+                        className="button button-secondary button-small"
+                        type="button"
+                        onClick={() => setProfissionalEmExpediente(profissional)}
+                      >
+                        Expediente
+                      </button>
+                      <button
+                        className="button button-secondary button-small"
+                        type="button"
+                        onClick={() => cadastro.iniciarEdicao(profissional)}
+                      >
+                        Editar
+                      </button>
+                      <button
+                        className="button button-danger button-small"
+                        type="button"
+                        onClick={() => cadastro.excluir(profissional)}
+                      >
+                        Excluir
+                      </button>
+                    </>
+                  }
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

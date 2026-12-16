@@ -3,6 +3,7 @@ import { listarAgendamentosPeriodo, type Agendamento } from '../api/agendamentos
 import { mensagemDoErro } from '../api/http'
 import { listarProfissionais, type Profissional } from '../api/profissionais'
 import { ErroBanner } from '../components/ErroBanner'
+import { EstadoVazio } from '../components/EstadoVazio'
 import { FormField } from '../components/FormField'
 import { SemanaGrade } from '../components/SemanaGrade'
 import {
@@ -169,7 +170,16 @@ export function SemanaPage({ onAbrirDia }: SemanaPageProps) {
       {carregando ? (
         <p className="empty-state">Carregando agendamentos da semana...</p>
       ) : (
-        <SemanaGrade dias={dias} agendamentos={agendamentos} onAbrirDia={abrirDia} />
+        <>
+          {agendamentos.length === 0 && (
+            <EstadoVazio
+              variante="semana"
+              mensagem="Nenhum agendamento nesta semana."
+              dica="Navegue para outra semana, ajuste o profissional ou abra um dia para agendar."
+            />
+          )}
+          <SemanaGrade dias={dias} agendamentos={agendamentos} onAbrirDia={abrirDia} />
+        </>
       )}
     </section>
   )

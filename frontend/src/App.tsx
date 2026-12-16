@@ -9,6 +9,7 @@ import { ServicosPage } from './pages/ServicosPage'
 import { buscarUsuarioLogado, logout, type UsuarioLogado } from './api/auth'
 import { ApiError, EVENTO_NAO_AUTENTICADO, mensagemDoErro } from './api/http'
 import { Brand } from './components/Brand'
+import { dataLocalHoje } from './shared/dataHora'
 
 type Visualizacao =
   | 'inicio'
@@ -18,7 +19,12 @@ type Visualizacao =
   | 'servicos'
   | 'clientes'
 
-type ContextoAgenda = { data: string; profissionalId: string | null; chave: number }
+type ContextoAgenda = {
+  data: string
+  profissionalId: string | null
+  focarFormulario?: boolean
+  chave: number
+}
 type EstadoAutenticacao = 'verificando' | 'autenticado' | 'anonimo'
 
 const navegacao: { id: Visualizacao; rotulo: string }[] = [
@@ -82,6 +88,16 @@ export default function App() {
     setVisualizacao('agenda')
   }
 
+  function novoAgendamento() {
+    setContextoAgenda({
+      data: dataLocalHoje(),
+      profissionalId: null,
+      focarFormulario: true,
+      chave: Date.now(),
+    })
+    setVisualizacao('agenda')
+  }
+
   function aoEntrar(usuarioAutenticado: UsuarioLogado) {
     setUsuario(usuarioAutenticado)
     setErroSessao(null)
@@ -113,7 +129,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <Brand />
+        <Brand tema="clara" />
 
         <nav className="main-nav" aria-label="Navegação principal">
           {navegacao.map((item) => (
@@ -159,7 +175,13 @@ export default function App() {
             </p>
           )}
 
-          {visualizacao === 'inicio' && <InicioPage />}
+          {visualizacao === 'inicio' && (
+            <InicioPage
+              onAbrirAgenda={() => navegar('agenda')}
+              onAbrirSemana={() => navegar('semana')}
+              onNovoAgendamento={novoAgendamento}
+            />
+          )}
           {visualizacao === 'agenda' && (
             <AgendaPage
               key={contextoAgenda?.chave ?? 'agenda'}
@@ -173,7 +195,7 @@ export default function App() {
         </main>
 
         <footer className="footer">
-          <p>Agendamento Fácil — cadastros base prontos para as próximas fatias.</p>
+          <p>Agenda Viva — agenda online para salões, barbearias e clínicas.</p>
         </footer>
       </div>
     </div>

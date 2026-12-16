@@ -76,6 +76,11 @@
   line-height: 1.25;
 }
 
+.cadastro-list h2 {
+  padding-bottom: var(--espaco-2);
+  border-bottom: 2px solid var(--cor-destaque);
+}
+
 .form-grid {
   display: grid;
   gap: var(--espaco-4);
@@ -233,27 +238,6 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--espaco-2);
-}
-
-.empty-state {
-  margin: 0;
-  padding: var(--espaco-6) var(--espaco-4);
-  border: 1px dashed var(--cor-borda-forte);
-  border-radius: var(--raio-md);
-  color: var(--cor-texto-suave);
-  background: var(--cor-superficie-suave);
-  font-size: var(--texto-sm);
-  line-height: 1.55;
-  text-align: center;
-}
-
-.empty-state-inline {
-  padding: var(--espaco-3);
-  text-align: left;
-}
-
-.agenda-filtros .empty-state {
-  margin-top: var(--espaco-3);
 }
 
 @media (max-width: 860px) {

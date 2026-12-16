@@ -36,7 +36,11 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Cor do profissional** — cor estável derivada do `id` do profissional pela função pura `corDoProfissional` sobre a paleta fixa `PALETA_PROFISSIONAIS` em `frontend/src/shared/cores.ts`; identifica o profissional na `Agenda` e na `Semana` sem persistência no banco.
 
-**Identidade visual** — padrão de aparência centralizado em `frontend/src/styles/tema.css`, com fundo off-white, cards brancos arredondados, barra lateral escura em verde-petróleo, destaque único terracota e tipografia do sistema.
+**Agenda Viva** — nome e marca do produto, com a tagline "Seu salão com a agenda sempre viva" e símbolo SVG próprio de dois círculos sobrepostos em grafite e lima com ponteiros de relógio no encontro, aplicado no login, no shell, no favicon e na documentação.
+
+**Identidade visual** — padrão de aparência da Agenda Viva centralizado em `frontend/src/styles/tema.css`, com fundo `#F7FBEF`, lateral grafite `#262A24`, destaque lima `#84CC16` com texto `#1A2E05`, ação principal `#4D7C0F`, textos `#20241C`, cards brancos de canto máximo 8px e tipografia do sistema; a marca e o logo ficam em `frontend/src/components/Brand.tsx`.
+
+**Painel do dia** — tela `Início` do dono, com saudação conforme a hora local, data de hoje, total de agendamentos ativos, próximo cliente, receita prevista dos `AGENDADO`, lista dos agendamentos de hoje e atalhos para `Agenda`, `Semana` e `Novo agendamento`.
 
 **Dados de demonstração (seed demo)** — catálogo fictício criado na inicialização apenas com `DEMO_SEED=true`, relativo ao dia atual e registrado em `demo_seed_registro`; é idempotente, nunca altera dados reais e recusa execução em banco com dados não demonstrativos.
 

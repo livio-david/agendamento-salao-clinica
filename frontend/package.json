@@ -1,5 +1,5 @@
 {
-  "name": "agendamento-web",
+  "name": "agenda-viva-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/whatsapp.test.ts tests/cores.test.ts"
+    "test": "node --test tests/whatsapp.test.ts tests/cores.test.ts tests/painelDia.test.ts tests/expediente.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

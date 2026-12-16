@@ -8,16 +8,19 @@
 Dar ao sistema uma identidade visual única para salões, barbearias e clínicas com paleta lima e
 grafite: fundo claro em tom de lima suave, navegação em grafite, destaque vivo em lima e ação principal
 em verde escuro. A entrega concentra os tokens e componentes visuais em um só lugar, com tipografia
-serifada nos títulos de tela e na marca e aparência de planner na `Agenda` e na `Semana`, aplicando o
-padrão a todas as telas existentes sem alterar regras de negócio, API ou banco.
+serifada nos títulos de tela e na marca, logo SVG próprio da marca **Agenda Viva** e aparência de planner
+na `Agenda` e na `Semana`, aplicando o padrão a todas as telas existentes sem alterar regras de negócio,
+API ou banco. A marca, a tagline e as variantes do logo são detalhadas na
+[spec 08](08-marca-agenda-viva.md).
 
 ### Scope
 
 In scope:
 - Tokens de tema em `frontend/src/styles/tema.css`: paleta definitiva, tipografia do sistema, espaçamento,
   raios de canto, sombras, foco, largura de layout e movimento.
-- Shell responsivo: barra lateral grafite no desktop com marca, navegação, e-mail do dono e botão `Sair`;
-  no celular, cabeçalho compacto e navegação inferior grafite com alvos de toque de pelo menos 44px.
+- Shell responsivo: barra lateral grafite no desktop com a marca Agenda Viva, navegação, e-mail do dono e
+  botão `Sair`; no celular, cabeçalho compacto com a marca e navegação inferior grafite com alvos de toque
+  de pelo menos 44px.
 - Componentes visuais reutilizáveis: botões principal, secundário, perigo e desabilitado; campos com rótulo,
   erro e foco visível; cards, tabelas/listas, etiquetas `AGENDADO`/`CANCELADO` e estados vazios escritos.
 - Aplicação da identidade nas telas `Início`, `Profissionais`, `Expediente`, `Serviços`, `Clientes`,
@@ -103,8 +106,9 @@ Out of scope (não fazer nesta fatia):
    - Não há gradientes, vidro fosco, cards flutuantes com sombra suave nem centralização generalizada.
 
 7. **Login e acessibilidade:**
-   - A tela de login mantém a mesma identidade, simples e centrada, com card branco de canto máximo 8px,
-     marca serifada e botão principal verde escuro.
+   - A tela de login mantém a identidade da Agenda Viva: logo SVG próprio e tagline
+     "Seu salão com a agenda sempre viva", painel lateral grafite no desktop, card branco de canto máximo 8px
+     com botão principal verde escuro e, no celular, logo centrada acima do formulário.
    - Todos os controles interativos têm foco de teclado visível; a navegação grafite usa foco em lima com
      contraste suficiente.
    - Contrastes de texto e componentes seguem WCAG AA nos estados normais e de foco.
@@ -161,8 +165,9 @@ Não há mudança de contrato de API. Contrato visual e de apresentação:
 - AC-4: botões principal (verde escuro com texto branco), secundário, perigo discreto e desabilitado; campos
   com rótulo/erro/foco lime; cards brancos com borda fina, canto máximo 8px e sombra mínima; tabelas e
   etiquetas `AGENDADO`/`CANCELADO` pequenas usam os tokens e aparecem em todas as telas existentes.
-- AC-5: a tela `Login` renderiza card branco centralizado com a marca serifada, título com linha lima,
-  campos e botão principal sob a identidade visual.
+- AC-5: a tela `Login` renderiza a marca Agenda Viva com logo SVG próprio e tagline, painel lateral grafite
+  no desktop, logo centrada no celular e card branco com título de linha lima, campos e botão principal sob
+  a identidade visual.
 - AC-6: listas vazias de profissionais, serviços, clientes, horários e bloqueios exibem mensagens
   contextuais; `AgendaTable` sem registros e dias vazios da `SemanaGrade` exibem
   `Nenhum agendamento nesta {dia}.`.
@@ -205,7 +210,8 @@ git status --short -- backend
 - `frontend/src/styles/autenticacao.css` — login sob a identidade visual.
 - `frontend/src/main.tsx` — importação do arquivo de tokens antes dos demais estilos.
 - `frontend/src/App.tsx` — shell com barra lateral desktop, topo móvel e navegação inferior.
-- `frontend/src/components/Brand.tsx` — marca reutilizada no shell e no login.
+- `frontend/src/components/Brand.tsx` — logo SVG reutilizável da Agenda Viva, com nome, símbolo e variantes
+  de tema para shell e login; evolução detalhada na [spec 08](08-marca-agenda-viva.md).
 - `frontend/src/components/StatusBadge.tsx` — etiqueta visual de status do agendamento.
 - `frontend/src/pages/LoginPage.tsx` — uso da marca e dos componentes visuais.
 - `frontend/src/components/AgendaTable.tsx` — cor do profissional, iniciais, linha do "agora" e estado vazio.

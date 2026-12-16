@@ -6,7 +6,7 @@ contracts live in `packages/` (when the project uses them), behaviour lives in t
 
 ## What this is
 
-Sistema de agendamento para salão, barbearia ou clínica: cadastra profissionais, serviços e clientes, organiza expediente e bloqueios, cria agendamentos sem sobreposição por profissional e gera lembretes prontos para WhatsApp. Atende o dono do estabelecimento na v1.
+**Agenda Viva** — sistema de agendamento para salão, barbearia ou clínica, com a tagline "Seu salão com a agenda sempre viva": cadastra profissionais, serviços e clientes, organiza expediente e bloqueios, cria agendamentos sem sobreposição por profissional, gera lembretes prontos para WhatsApp e abre no painel do dia. Atende o dono do estabelecimento na v1.
 
 ## Repo map
 

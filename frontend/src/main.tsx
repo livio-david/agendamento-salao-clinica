@@ -6,6 +6,7 @@ import './styles/layout.css'
 import './index.css'
 import './styles/controles.css'
 import './styles/cadastros.css'
+import './styles/componentes.css'
 import './styles/semana.css'
 import './styles/autenticacao.css'
 

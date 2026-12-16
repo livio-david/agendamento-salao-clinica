@@ -1,6 +1,6 @@
-# Agendamento Fácil — Salão & Clínica
+# Agenda Viva — Salão, Barbearia & Clínica
 
-Sistema web para salões, barbearias e clínicas gerenciarem profissionais, serviços, clientes e agendamentos sem conflito de horário, com geração de lembrete para WhatsApp.
+**Seu salão com a agenda sempre viva.** Sistema web para salões, barbearias e clínicas gerenciarem profissionais, serviços, clientes e agendamentos sem conflito de horário, com geração de lembrete para WhatsApp.
 
 ## Objetivo
 
@@ -119,11 +119,14 @@ instância do backend.
 
 ## Identidade visual
 
-Cores, tipografia, espaçamentos, raios, sombras, foco e movimento ficam em `frontend/src/styles/tema.css`;
-os demais estilos consomem esses tokens. No desktop, o app autenticado usa barra lateral escura; no celular,
-topo compacto e navegação inferior com alvos de toque de 44px. A cor de cada profissional é derivada do seu
-`id` por `corDoProfissional` em `frontend/src/shared/cores.ts`, sem persistência no banco, e aparece na
-`Agenda` e na `Semana`.
+A marca **Agenda Viva** usa logo SVG próprio definido em `frontend/src/components/Brand.tsx`, com tagline
+"Seu salão com a agenda sempre viva" e favicon em `frontend/public/favicon.svg`. Cores, tipografia,
+espaçamentos, raios, sombras, foco e movimento ficam em `frontend/src/styles/tema.css`; os demais estilos
+consomem esses tokens, com fundo `#F7FBEF`, lateral grafite `#262A24`, destaque lima `#84CC16` e ação
+principal `#4D7C0F`. No desktop, o app autenticado usa barra lateral grafite; no celular, topo compacto e
+navegação inferior com alvos de toque de 44px. A tela `Início` funciona como painel do dia. A cor de cada
+profissional é derivada do seu `id` por `corDoProfissional` em `frontend/src/shared/cores.ts`, sem
+persistência no banco, e aparece nos cards de profissional, na `Agenda` e na `Semana`.
 
 ## Verificação
 
@@ -149,4 +152,4 @@ Endpoint de status: `GET http://localhost:8080/api/status` retorna
 
 - [Backlog](docs/backlog/BACKLOG.md) · [Glossário](GLOSSARY.md)
 - [ADR-0001 — Stack](docs/decisions/adr/0001-technology-stack.md) · [ADR-0002 — Exclusão lógica](docs/decisions/adr/0002-exclusao-logica-cadastros.md)
-- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md) · [07](docs/specs/07-dados-demonstracao.md)
+- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md) · [07](docs/specs/07-dados-demonstracao.md) · [08](docs/specs/08-marca-agenda-viva.md)

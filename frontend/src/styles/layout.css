@@ -28,41 +28,88 @@
   min-width: 0;
 }
 
-.brand-mark {
-  display: grid;
-  flex: 0 0 42px;
+.brand-simbolo {
+  display: block;
+  flex: 0 0 auto;
   width: 42px;
   height: 42px;
-  place-items: center;
-  border-radius: var(--raio-md);
-  font-family: var(--fonte-titulo);
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--cor-sobre-destaque);
-  background: var(--cor-destaque);
+}
+
+.brand-texto {
+  min-width: 0;
 }
 
 .brand-name {
   margin: 0;
+  font-family: var(--fonte-titulo);
   font-size: 1.12rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
-.brand-subtitle {
-  margin: 2px 0 0;
+.brand-tagline {
+  margin: var(--espaco-1) 0 0;
+  max-width: 28ch;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.brand-escura .brand-name {
+  color: var(--cor-texto);
+}
+
+.brand-escura .brand-tagline {
   color: var(--cor-texto-suave);
-  font-size: 0.78rem;
+}
+
+.brand-clara .brand-name {
+  color: var(--cor-painel-texto);
+}
+
+.brand-clara .brand-tagline {
+  color: var(--cor-painel-texto-suave);
+}
+
+.brand-md .brand-simbolo {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-lg .brand-simbolo {
+  width: 64px;
+  height: 64px;
+}
+
+.brand-xl .brand-simbolo {
+  width: 88px;
+  height: 88px;
+}
+
+.brand-lg .brand-name {
+  font-size: 1.55rem;
+}
+
+.brand-xl .brand-name {
+  font-size: 2.1rem;
+}
+
+.brand-lg .brand-tagline {
+  margin-top: var(--espaco-2);
+  font-size: var(--texto-sm);
+}
+
+.brand-xl .brand-tagline {
+  margin-top: var(--espaco-3);
+  font-size: var(--texto-md);
+}
+
+.sidebar .brand {
+  padding: 0 var(--espaco-2);
 }
 
 .sidebar .brand-name {
   color: var(--cor-painel-texto);
-}
-
-.sidebar .brand-subtitle {
-  color: var(--cor-painel-texto-suave);
 }
 
 .main-nav {

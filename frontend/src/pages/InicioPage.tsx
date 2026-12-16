@@ -1,103 +1,206 @@
 import { useEffect, useState } from 'react'
-import { fetchSystemStatus, type SystemStatus } from '../api/status'
+import { listarAgendamentosPeriodo, type Agendamento } from '../api/agendamentos'
+import { mensagemDoErro } from '../api/http'
+import { ErroBanner } from '../components/ErroBanner'
+import { EstadoVazio } from '../components/EstadoVazio'
+import { StatusBadge } from '../components/StatusBadge'
+import {
+  dataLocalHoje,
+  formatarHora,
+  horaLocalAgora,
+} from '../shared/dataHora'
+import { resumirDia, saudacaoPorHora } from '../shared/painelDia'
 
-type ConnectionState =
-  | { kind: 'loading' }
-  | { kind: 'online'; status: SystemStatus }
-  | { kind: 'offline' }
+type InicioPageProps = {
+  onAbrirAgenda: () => void
+  onAbrirSemana: () => void
+  onNovoAgendamento: () => void
+}
 
-const highlights = [
-  {
-    title: 'Agenda sem conflitos',
-    description:
-      'Validação rigorosa de sobreposição por profissional, com horários encostados permitidos.',
-  },
-  {
-    title: 'Expediente flexível',
-    description:
-      'Turnos de trabalho com pausa de almoço e bloqueios pontuais por profissional.',
-  },
-  {
-    title: 'Lembrete pronto',
-    description:
-      'Mensagem formatada e link direto de WhatsApp para confirmar o horário com o cliente.',
-  },
-]
+const FORMATADOR_MOEDA = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+})
 
-export function InicioPage() {
-  const [connection, setConnection] = useState<ConnectionState>({ kind: 'loading' })
+const FORMATADOR_DATA = new Intl.DateTimeFormat('pt-BR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+})
+
+function formatarDataPainel(dataIso: string): string {
+  const [ano, mes, dia] = dataIso.split('-').map(Number)
+  const texto = FORMATADOR_DATA.format(new Date(ano, (mes || 1) - 1, dia || 1))
+  return texto.charAt(0).toUpperCase() + texto.slice(1)
+}
+
+export function InicioPage({
+  onAbrirAgenda,
+  onAbrirSemana,
+  onNovoAgendamento,
+}: InicioPageProps) {
+  const [agora, setAgora] = useState(() => ({
+    data: dataLocalHoje(),
+    hora: horaLocalAgora(),
+  }))
+  const [agendamentos, setAgendamentos] = useState<Agendamento[]>([])
+  const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState<string | null>(null)
 
   useEffect(() => {
-    const controller = new AbortController()
-
-    fetchSystemStatus(controller.signal)
-      .then((status) => setConnection({ kind: 'online', status }))
-      .catch(() => {
-        if (!controller.signal.aborted) {
-          setConnection({ kind: 'offline' })
-        }
-      })
-
-    return () => controller.abort()
+    const temporizador = window.setInterval(() => {
+      setAgora({ data: dataLocalHoje(), hora: horaLocalAgora() })
+    }, 60000)
+    return () => window.clearInterval(temporizador)
   }, [])
 
+  useEffect(() => {
+    let ativo = true
+    setCarregando(true)
+    listarAgendamentosPeriodo(agora.data, agora.data)
+      .then((lista) => {
+        if (ativo) {
+          setAgendamentos(lista)
+          setErro(null)
+        }
+      })
+      .catch((excecao) => {
+        if (ativo) {
+          setAgendamentos([])
+          setErro(mensagemDoErro(excecao))
+        }
+      })
+      .finally(() => {
+        if (ativo) {
+          setCarregando(false)
+        }
+      })
+    return () => {
+      ativo = false
+    }
+  }, [agora.data])
+
+  const hora = Number(agora.hora.slice(0, 2))
+  const resumo = resumirDia(agendamentos, `${agora.data}T${agora.hora}`)
+  const agendamentosOrdenados = [...agendamentos].sort((a, b) =>
+    a.inicio.localeCompare(b.inicio),
+  )
+
   return (
-    <>
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">Sistema de gestão de agenda</span>
-          <h1>Organize profissionais, serviços e clientes em um só lugar.</h1>
-          <p className="hero-description">
-            Uma base sólida para salões, barbearias e clínicas que precisam de agenda
-            confiável, sem sobreposição de horários e com lembretes práticos.
-          </p>
+    <section className="painel-dia">
+      <header className="painel-cabecalho">
+        <div>
+          <span className="eyebrow eyebrow-dark">Painel do dia</span>
+          <h1>{saudacaoPorHora(hora)}!</h1>
+          <p className="painel-data">{formatarDataPainel(agora.data)}</p>
+        </div>
+        <div className="painel-atalhos">
+          <button className="button button-primary" type="button" onClick={onNovoAgendamento}>
+            Novo agendamento
+          </button>
+          <button className="button button-secondary" type="button" onClick={onAbrirAgenda}>
+            Agenda
+          </button>
+          <button className="button button-secondary" type="button" onClick={onAbrirSemana}>
+            Semana
+          </button>
+        </div>
+      </header>
+
+      <ErroBanner mensagem={erro} />
+
+      <div className="painel-resumo">
+        <article className="painel-card painel-card-destaque">
+          <span className="painel-card-rotulo">Agendamentos ativos hoje</span>
+          <strong>{carregando || erro ? '—' : resumo.totalAtivos}</strong>
+        </article>
+        <article className="painel-card">
+          <span className="painel-card-rotulo">Receita prevista</span>
+          <strong>
+            {carregando || erro ? '—' : FORMATADOR_MOEDA.format(resumo.receitaPrevista)}
+          </strong>
+        </article>
+        <article className="painel-card">
+          <span className="painel-card-rotulo">Próximo cliente</span>
+          {carregando || erro ? (
+            <p className="painel-card-vazio">
+              {carregando ? 'Carregando agenda...' : 'Indisponível no momento.'}
+            </p>
+          ) : resumo.proximoCliente ? (
+            <>
+              <strong className="painel-card-cliente">
+                {resumo.proximoCliente.clienteNome}
+              </strong>
+              <p className="painel-card-detalhe">
+                {formatarHora(resumo.proximoCliente.inicio)} ·{' '}
+                {resumo.proximoCliente.servicoNome}
+              </p>
+            </>
+          ) : (
+            <p className="painel-card-vazio">Nenhum cliente agendado após agora.</p>
+          )}
+        </article>
+      </div>
+
+      <section className="painel-secao">
+        <div className="painel-secao-cabecalho">
+          <h2>Agendamentos de hoje</h2>
+          {!carregando && !erro && (
+            <span className="painel-contagem">
+              {resumo.totalAtivos} {resumo.totalAtivos === 1 ? 'ativo' : 'ativos'}
+            </span>
+          )}
         </div>
 
-        <div className="status-card" aria-live="polite">
-          <p className="status-label">Status do sistema</p>
-          {connection.kind === 'loading' && (
-            <p className="status-message">Verificando conexão com a API...</p>
-          )}
-          {connection.kind === 'online' && (
-            <>
-              <p className="status-message status-online">
-                <span className="status-dot" aria-hidden="true" />
-                API conectada
-              </p>
-              <dl className="status-details">
-                <div>
-                  <dt>Fuso horário</dt>
-                  <dd>{connection.status.fusoHorario}</dd>
-                </div>
-                <div>
-                  <dt>Versão</dt>
-                  <dd>{connection.status.versao}</dd>
-                </div>
-              </dl>
-            </>
-          )}
-          {connection.kind === 'offline' && (
-            <>
-              <p className="status-message status-offline">
-                <span className="status-dot" aria-hidden="true" />
-                API indisponível
-              </p>
-              <p className="status-hint">
-                Inicie o backend em http://localhost:8080 para conectar.
-              </p>
-            </>
-          )}
-        </div>
+        {carregando ? (
+          <p className="empty-state">Carregando agendamentos de hoje...</p>
+        ) : erro ? (
+          <EstadoVazio
+            variante="agenda"
+            mensagem="Não foi possível carregar a agenda de hoje."
+            dica="Verifique a conexão com o sistema e tente novamente."
+          />
+        ) : agendamentos.length === 0 ? (
+          <EstadoVazio
+            variante="agenda"
+            mensagem="Nenhum agendamento para hoje."
+            dica="Crie um novo agendamento ou consulte a agenda do dia."
+            acao={
+              <button className="button button-primary" type="button" onClick={onNovoAgendamento}>
+                Novo agendamento
+              </button>
+            }
+          />
+        ) : (
+          <div className="painel-agenda">
+            {agendamentosOrdenados.map((agendamento) => {
+              const cancelado = agendamento.status === 'CANCELADO'
+              return (
+                <article
+                  className={
+                    cancelado
+                      ? 'painel-agendamento painel-agendamento-cancelado'
+                      : 'painel-agendamento'
+                  }
+                  key={agendamento.id}
+                >
+                  <div className="painel-agendamento-horario">
+                    <strong>{formatarHora(agendamento.inicio)}</strong>
+                    <span>{formatarHora(agendamento.fim)}</span>
+                  </div>
+                  <div className="painel-agendamento-info">
+                    <p className="painel-agendamento-cliente">{agendamento.clienteNome}</p>
+                    <p className="painel-agendamento-detalhe">
+                      {agendamento.servicoNome} · {agendamento.profissionalNome}
+                    </p>
+                  </div>
+                  <StatusBadge status={agendamento.status} />
+                </article>
+              )
+            })}
+          </div>
+        )}
       </section>
-
-      <section className="highlights" aria-label="Recursos principais">
-        {highlights.map((item) => (
-          <article className="highlight-card" key={item.title}>
-            <h2>{item.title}</h2>
-            <p>{item.description}</p>
-          </article>
-        ))}
-      </section>
-    </>
+    </section>
   )
 }

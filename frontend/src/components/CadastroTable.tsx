@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { EstadoVazio, type VarianteVazio } from './EstadoVazio'
 
 export type ColunaTabela<T> = {
   chave: string
@@ -19,6 +20,7 @@ type CadastroTableProps<T extends { id: number }> = {
   onEditar: (item: T) => void
   onExcluir: (item: T) => void
   acoesExtras?: AcaoExtraTabela<T>[]
+  varianteVazio?: VarianteVazio
 }
 
 export function CadastroTable<T extends { id: number }>({
@@ -29,13 +31,14 @@ export function CadastroTable<T extends { id: number }>({
   onEditar,
   onExcluir,
   acoesExtras,
+  varianteVazio = 'agenda',
 }: CadastroTableProps<T>) {
   if (carregando) {
     return <p className="empty-state">Carregando...</p>
   }
 
   if (itens.length === 0) {
-    return <p className="empty-state">{mensagemVazia}</p>
+    return <EstadoVazio variante={varianteVazio} mensagem={mensagemVazia} compacto />
   }
 
   return (

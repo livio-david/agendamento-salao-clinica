@@ -38,7 +38,7 @@ Out of scope (não fazer nesta fatia):
 4. **CORS:**
    - Backend configurado para aceitar requisições originadas do frontend (`http://localhost:5173` ou `${CORS_ALLOWED_ORIGINS}`).
 5. **Frontend:**
-   - Aplicação SPA exibe cabeçalho com nome do sistema ("Agendamento Fácil - Salão & Clínica"), cartão informativo sobre o sistema, status de conexão com o backend (conectado / aguardando) e indicação do fuso horário ativo.
+   - Aplicação SPA exibe a marca **Agenda Viva** ("Seu salão com a agenda sempre viva") e, na tela inicial, o painel do dia com o resumo da agenda e atalhos, usando a identidade visual das specs [06](06-design-system.md) e [08](08-marca-agenda-viva.md).
 
 ### Contracts
 
@@ -55,7 +55,7 @@ Out of scope (não fazer nesta fatia):
 ### Edge cases & failure behaviour
 
 - Backend sem conexão ao PostgreSQL na inicialização → Flyway / Spring falha na inicialização com mensagem explícita no log de conexão recusada.
-- Frontend com backend desligado → A tela inicial exibe indicador visual de que a API está indisponível sem travar a interface.
+- Frontend com backend desligado → A tela inicial exibe mensagem de erro visível de que a API está indisponível, mantendo a interface e os atalhos utilizáveis.
 
 ### Acceptance criteria
 

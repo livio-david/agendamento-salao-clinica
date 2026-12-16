@@ -1,9 +1,11 @@
 import { servicosApi, type Servico, type ServicoFormulario } from '../api/servicos'
 import { CadastroForm } from '../components/CadastroForm'
-import { CadastroTable, type ColunaTabela } from '../components/CadastroTable'
+import { CartaoCadastro } from '../components/CartaoCadastro'
 import { ErroBanner } from '../components/ErroBanner'
+import { EstadoVazio } from '../components/EstadoVazio'
 import { FormField } from '../components/FormField'
 import { useCadastro } from '../hooks/useCadastro'
+import { iniciaisDoNome } from '../shared/iniciais'
 
 const FORMULARIO_VAZIO: ServicoFormulario = {
   nome: '',
@@ -26,16 +28,6 @@ function formatarDuracao(minutos: number): string {
 function formatarPreco(valor: number): string {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
-
-const colunas: ColunaTabela<Servico>[] = [
-  { chave: 'nome', titulo: 'Serviço', render: (servico) => servico.nome },
-  {
-    chave: 'duracao',
-    titulo: 'Duração',
-    render: (servico) => formatarDuracao(servico.duracaoMinutos),
-  },
-  { chave: 'preco', titulo: 'Preço', render: (servico) => formatarPreco(servico.preco) },
-]
 
 export function ServicosPage() {
   const cadastro = useCadastro({
@@ -105,14 +97,45 @@ export function ServicosPage() {
 
         <div className="cadastro-list">
           <h2>Serviços cadastrados</h2>
-          <CadastroTable
-            itens={cadastro.itens}
-            colunas={colunas}
-            carregando={cadastro.carregando}
-            mensagemVazia="Nenhum serviço cadastrado ainda. Cadastre o primeiro serviço com nome, duração e preço."
-            onEditar={cadastro.iniciarEdicao}
-            onExcluir={cadastro.excluir}
-          />
+          {cadastro.carregando ? (
+            <p className="empty-state">Carregando...</p>
+          ) : cadastro.itens.length === 0 ? (
+            <EstadoVazio
+              variante="servicos"
+              mensagem="Nenhum serviço cadastrado ainda."
+              dica="Cadastre o primeiro serviço com nome, duração e preço no formulário."
+            />
+          ) : (
+            <div className="cadastro-cards">
+              {cadastro.itens.map((servico) => (
+                <CartaoCadastro
+                  key={servico.id}
+                  avatar={iniciaisDoNome(servico.nome)}
+                  avatarSuave
+                  titulo={servico.nome}
+                  subtitulo={`${formatarDuracao(servico.duracaoMinutos)} · ${formatarPreco(servico.preco)}`}
+                  acoes={
+                    <>
+                      <button
+                        className="button button-secondary button-small"
+                        type="button"
+                        onClick={() => cadastro.iniciarEdicao(servico)}
+                      >
+                        Editar
+                      </button>
+                      <button
+                        className="button button-danger button-small"
+                        type="button"
+                        onClick={() => cadastro.excluir(servico)}
+                      >
+                        Excluir
+                      </button>
+                    </>
+                  }
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

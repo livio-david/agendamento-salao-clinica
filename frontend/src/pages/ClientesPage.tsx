@@ -1,9 +1,11 @@
 import { clientesApi, type Cliente, type ClienteFormulario } from '../api/clientes'
 import { CadastroForm } from '../components/CadastroForm'
-import { CadastroTable, type ColunaTabela } from '../components/CadastroTable'
+import { CartaoCadastro } from '../components/CartaoCadastro'
 import { ErroBanner } from '../components/ErroBanner'
+import { EstadoVazio } from '../components/EstadoVazio'
 import { FormField } from '../components/FormField'
 import { useCadastro } from '../hooks/useCadastro'
+import { iniciaisDoNome } from '../shared/iniciais'
 
 const FORMULARIO_VAZIO: ClienteFormulario = {
   nome: '',
@@ -20,17 +22,6 @@ const paraFormulario = (cliente: Cliente): ClienteFormulario => ({
 })
 
 const rotuloItem = (cliente: Cliente) => cliente.nome
-
-const colunas: ColunaTabela<Cliente>[] = [
-  { chave: 'nome', titulo: 'Nome', render: (cliente) => cliente.nome },
-  { chave: 'telefone', titulo: 'Telefone', render: (cliente) => cliente.telefone },
-  { chave: 'email', titulo: 'E-mail', render: (cliente) => cliente.email ?? '—' },
-  {
-    chave: 'observacoes',
-    titulo: 'Observações',
-    render: (cliente) => cliente.observacoes ?? '—',
-  },
-]
 
 export function ClientesPage() {
   const cadastro = useCadastro({
@@ -103,14 +94,59 @@ export function ClientesPage() {
 
         <div className="cadastro-list">
           <h2>Clientes cadastrados</h2>
-          <CadastroTable
-            itens={cadastro.itens}
-            colunas={colunas}
-            carregando={cadastro.carregando}
-            mensagemVazia="Nenhum cliente cadastrado ainda. Cadastre o primeiro cliente para usar nos agendamentos."
-            onEditar={cadastro.iniciarEdicao}
-            onExcluir={cadastro.excluir}
-          />
+          {cadastro.carregando ? (
+            <p className="empty-state">Carregando...</p>
+          ) : cadastro.itens.length === 0 ? (
+            <EstadoVazio
+              variante="clientes"
+              mensagem="Nenhum cliente cadastrado ainda."
+              dica="Cadastre o primeiro cliente para usar nos agendamentos."
+            />
+          ) : (
+            <div className="cadastro-cards">
+              {cadastro.itens.map((cliente) => (
+                <CartaoCadastro
+                  key={cliente.id}
+                  avatar={iniciaisDoNome(cliente.nome)}
+                  avatarSuave
+                  titulo={cliente.nome}
+                  subtitulo={cliente.telefone}
+                  detalhes={
+                    <>
+                      <p className="cadastro-card-dado">
+                        <span>E-mail</span>
+                        {cliente.email ?? '—'}
+                      </p>
+                      {cliente.observacoes && (
+                        <p className="cadastro-card-dado">
+                          <span>Observações</span>
+                          {cliente.observacoes}
+                        </p>
+                      )}
+                    </>
+                  }
+                  acoes={
+                    <>
+                      <button
+                        className="button button-secondary button-small"
+                        type="button"
+                        onClick={() => cadastro.iniciarEdicao(cliente)}
+                      >
+                        Editar
+                      </button>
+                      <button
+                        className="button button-danger button-small"
+                        type="button"
+                        onClick={() => cadastro.excluir(cliente)}
+                      >
+                        Excluir
+                      </button>
+                    </>
+                  }
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

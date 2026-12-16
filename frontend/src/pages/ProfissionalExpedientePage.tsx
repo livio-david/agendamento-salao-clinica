@@ -166,6 +166,7 @@ export function ProfissionalExpedientePage({
               mensagemVazia="Nenhum horário de trabalho cadastrado ainda. Adicione os turnos de atendimento deste profissional."
               onEditar={horarios.iniciarEdicao}
               onExcluir={horarios.excluir}
+              varianteVazio="horarios"
             />
           </div>
         </div>
@@ -219,6 +220,7 @@ export function ProfissionalExpedientePage({
               mensagemVazia="Nenhum bloqueio cadastrado ainda. Registre férias, atestados ou pausas pontuais."
               onEditar={bloqueios.iniciarEdicao}
               onExcluir={bloqueios.excluir}
+              varianteVazio="bloqueios"
             />
           </div>
         </div>

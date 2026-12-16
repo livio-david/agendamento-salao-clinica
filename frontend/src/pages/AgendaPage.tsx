@@ -15,11 +15,7 @@ import { ErroBanner } from '../components/ErroBanner'
 import { FormField } from '../components/FormField'
 import { dataLocalHoje } from '../shared/dataHora'
 
-type CamposAgendamento = {
-  servicoId: string
-  clienteId: string
-  inicio: string
-}
+type CamposAgendamento = { servicoId: string; clienteId: string; inicio: string }
 
 const FORMULARIO_VAZIO: CamposAgendamento = { servicoId: '', clienteId: '', inicio: '' }
 
@@ -30,7 +26,9 @@ function montarOpcoes(itens: ItemComNome[], rotuloVazio: string) {
   return [...vazio, ...itens.map((item) => ({ valor: String(item.id), rotulo: item.nome }))]
 }
 
-type AgendaPageProps = { contextoInicial?: { data: string; profissionalId: string | null } }
+type AgendaPageProps = {
+  contextoInicial?: { data: string; profissionalId: string | null; focarFormulario?: boolean }
+}
 
 export function AgendaPage({ contextoInicial }: AgendaPageProps) {
   const [profissionais, setProfissionais] = useState<Profissional[]>([])
@@ -261,6 +259,7 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
             onChange={(valor) => setCampo('servicoId', valor)}
             error={errosCampo.servicoId}
             required
+            autoFocus={contextoInicial?.focarFormulario}
           />
           <FormField
             label="Cliente"

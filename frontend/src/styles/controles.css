@@ -74,7 +74,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: var(--altura-toque);
   padding: 9px 16px;
   border: 1px solid transparent;
   border-radius: var(--raio-sm);
@@ -135,7 +135,7 @@
 }
 
 .button-small {
-  min-height: 36px;
+  min-height: var(--altura-toque);
   padding: 7px 11px;
   font-size: var(--texto-xs);
 }
