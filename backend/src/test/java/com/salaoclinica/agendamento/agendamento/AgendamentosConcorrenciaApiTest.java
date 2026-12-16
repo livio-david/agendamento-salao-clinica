@@ -17,6 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -51,6 +52,7 @@ class AgendamentosConcorrenciaApiTest extends AgendamentoApiTestBase {
                         prontas.countDown();
                         largada.await();
                         return mockMvc.perform(post(AGENDAMENTOS)
+                                        .with(user("admin@teste.local").roles("DONO"))
                                         .contentType(MediaType.APPLICATION_JSON)
                                         .content(payload))
                                 .andReturn()

@@ -26,6 +26,14 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Lembrete de WhatsApp** — mensagem pronta com cliente, serviço, profissional, data e hora, aberta pelo botão `WhatsApp` em uma nova aba via link `wa.me`; não há envio automático. O telefone é normalizado removendo caracteres não numéricos, prefixando `55` em números locais de 10 ou 11 dígitos e mantendo números de 12 ou 13 dígitos já iniciados em `55`; outros formatos são inválidos para WhatsApp.
 
+**Dono** — único usuário autenticado do sistema. As credenciais vêm de `OWNER_EMAIL` e `OWNER_PASSWORD`; a senha existe apenas como hash BCrypt em memória e nunca é armazenada em texto puro nem registrada em log.
+
+**Sessão do dono** — sessão HTTP criada no login e identificada por cookie `HttpOnly`, `SameSite=Lax` e `Secure` quando configurado. Expira após 8 horas de inatividade; não há token em `localStorage`.
+
+**Token CSRF** — token exposto no cookie `XSRF-TOKEN` e exigido no header `X-XSRF-TOKEN` em requisições mutantes. A SPA obtém o token em `GET /api/auth/csrf` quando o cookie ainda não existe.
+
+**Rate limit de login** — bloqueio de 15 minutos após cinco falhas seguidas de login para o mesmo e-mail normalizado e IP. O contador fica em memória por instância, é zerado em login bem-sucedido e não revela se o e-mail existe.
+
 ## How to use this file
 
 - Define each core entity and the relationships between them (what is distinct from what, and why).
