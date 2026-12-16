@@ -7,6 +7,7 @@ superseding ADR** (never an inline rewrite). Template: [TEMPLATE.md](./TEMPLATE.
 <!-- bootstrap seeds the ADR-0001 (technology stack) row in this table. Later ADRs append below, highest ID last. -->
 | ADR | Decision | Status |
 |---|---|---|
+| [ADR-0001](./0001-technology-stack.md) | Escolha da Stack Tecnológica e Arquitetura | Accepted |
 
 Related: open questions in [`../OPEN_DECISIONS.md`](../OPEN_DECISIONS.md); vocabulary in
 [`../../../GLOSSARY.md`](../../../GLOSSARY.md); contracts in [`../../../packages/`](../../../packages/).

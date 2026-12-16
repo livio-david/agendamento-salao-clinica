@@ -12,6 +12,11 @@
 *.key
 
 # --- Language build/test caches (populated once a stack is chosen) ---
+target/
+*.class
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.jar
 __pycache__/
 *.py[cod]
 .venv/

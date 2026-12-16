@@ -6,29 +6,16 @@ contracts live in `packages/` (when the project uses them), behaviour lives in t
 
 ## What this is
 
-<!-- bootstrap: one paragraph — what the product is, who it serves, the problem it solves. Source of truth:
-docs/product/PRODUCT_VISION.md. Domain vocabulary: GLOSSARY.md. -->
+Sistema de agendamento para salão, barbearia ou clínica: cadastra profissionais, serviços e clientes, organiza expediente e bloqueios, cria agendamentos sem sobreposição por profissional e gera lembretes prontos para WhatsApp. Atende o dono do estabelecimento na v1.
 
 ## Repo map
 
-<!-- bootstrap: fill to match the scaffold actually created. Single-app example:
-
 ```
-src/            # application code (feature modules, thin internal layers)
-tests/          # behaviour tests
-docs/           # specs & decisions — start at docs/README.md
+backend/        # API REST Spring Boot 3, Java 21, Flyway e testes
+frontend/       # SPA React + TypeScript + Vite em CSS organizado
+docs/           # specs e decisões — comece por docs/README.md
+docker-compose.yml  # PostgreSQL local via Docker
 ```
-
-Multi-workstream example:
-
-```
-docs/              # all specs & decisions — start at docs/README.md
-packages/          # shared contracts (JSON Schema) when the project uses them
-apps/<workstream>/ # each has its own AGENTS.md that ADDS workstream rules
-```
--->
-
-Each `apps/*` (multi-workstream only) has its own `AGENTS.md` that ADDS rules. On conflict, this root wins.
 
 ## Working method (spec-driven)
 
@@ -69,8 +56,13 @@ spec-standards, adr-standards, agents-md-standards, definition-of-done. Per-stac
 
 ## Build / test / lint
 
-<!-- bootstrap/setup-best-practices: fill with the exact commands once the stack is chosen.
-"Done" for a slice = its spec's Verification commands all pass. -->
+```bash
+mvn -f backend/pom.xml test
+npm --prefix frontend run build
+```
+
+No Windows PowerShell, use `mvn.cmd` e `npm.cmd` se a política de execução bloquear os scripts `.ps1`.
+"Done" for a slice = its spec's Verification commands all pass.
 
 ## Decisions
 

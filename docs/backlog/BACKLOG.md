@@ -6,11 +6,15 @@ Issue-ready epics → stories with stable IDs and acceptance criteria. Detailed 
 
 Legend: priority P0 (blocker) · P1 (core) · P2 (nice-to-have).
 
-<!-- bootstrap seeds the first epics/stories here. One table per epic:
-
-## EPIC <PREFIX> — <name>
+## EPIC CORE — Sistema de Agendamento para Salão e Clínica
 
 | ID | Story | Pri | Spec | Acceptance (summary) |
 |---|---|---|---|---|
-| <PREFIX>-1 | <story> | P0 | <spec link or "—"> | <observable summary> |
--->
+| SLICE-00 | Setup de backend, frontend, banco, Flyway e tela inicial | P0 | [00-scaffold.md](../specs/00-scaffold.md) | Backend Spring Boot responde a status, Flyway migra base, frontend Vite renderiza tela inicial e docker-compose disponível |
+| SLICE-01 | Cadastros base: Profissionais, Serviços e Clientes | P0 | [01-cadastros-base.md](../specs/01-cadastros-base.md) | CRUD completo de profissionais, serviços e clientes com validação de dados |
+| SLICE-02 | Horários de trabalho (dois turnos) e bloqueios por profissional | P0 | [02-expediente-bloqueios.md](../specs/02-expediente-bloqueios.md) | Configuração de expediente semanal com turno duplo e gestão de bloqueios |
+| SLICE-03 | Criação de agendamento e algoritmo anticonflito | P0 | [03-motor-agendamento.md](../specs/03-motor-agendamento.md) | Cálculo automático de horário fim e validação estrita de sobreposição com respostas 409 |
+| SLICE-04 | Visão da agenda diária e semanal por profissional | P1 | [04-agenda-visual.md](../specs/04-agenda-visual.md) | Visualização clara de slots ocupados, livres e bloqueados por dia e semana |
+| SLICE-05 | Cancelamento e reagendamento com checagem de conflito | P1 | [05-cancelar-reagendar.md](../specs/05-cancelar-reagendar.md) | Cancelamento libera horário e reagendamento valida novo slot ignorando próprio ID |
+| SLICE-06 | Gerador de link e mensagem de lembrete WhatsApp | P1 | [06-lembrete-whatsapp.md](../specs/06-lembrete-whatsapp.md) | Geração de texto formatado e link wa.me pronto com telefone sanitizado |
+| SLICE-07 | Autenticação do dono, dados demo e documentação final | P1 | [07-auth-demo-docs.md](../specs/07-auth-demo-docs.md) | Login JWT com dono via env, seed de demonstração isolado e README com decisões |
