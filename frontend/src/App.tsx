@@ -1,13 +1,15 @@
 import { useState } from 'react'
+import { AgendaPage } from './pages/AgendaPage'
 import { ClientesPage } from './pages/ClientesPage'
 import { InicioPage } from './pages/InicioPage'
 import { ProfissionaisPage } from './pages/ProfissionaisPage'
 import { ServicosPage } from './pages/ServicosPage'
 
-type Visualizacao = 'inicio' | 'profissionais' | 'servicos' | 'clientes'
+type Visualizacao = 'inicio' | 'agenda' | 'profissionais' | 'servicos' | 'clientes'
 
 const navegacao: { id: Visualizacao; rotulo: string }[] = [
   { id: 'inicio', rotulo: 'Início' },
+  { id: 'agenda', rotulo: 'Agenda' },
   { id: 'profissionais', rotulo: 'Profissionais' },
   { id: 'servicos', rotulo: 'Serviços' },
   { id: 'clientes', rotulo: 'Clientes' },
@@ -48,6 +50,7 @@ export default function App() {
 
       <main className="main-content">
         {visualizacao === 'inicio' && <InicioPage />}
+        {visualizacao === 'agenda' && <AgendaPage />}
         {visualizacao === 'profissionais' && <ProfissionaisPage />}
         {visualizacao === 'servicos' && <ServicosPage />}
         {visualizacao === 'clientes' && <ClientesPage />}

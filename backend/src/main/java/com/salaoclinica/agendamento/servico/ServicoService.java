@@ -59,8 +59,13 @@ public class ServicoService {
         servico.desativar();
     }
 
-    private Servico buscarAtivo(Long id) {
+    public Servico buscarAtivo(Long id) {
         return repositorio.findByIdAndAtivoTrue(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
+    }
+
+    public Servico buscarPorId(Long id) {
+        return repositorio.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
     }
 }

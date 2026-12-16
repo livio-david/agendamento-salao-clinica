@@ -36,6 +36,15 @@ public class ApiExceptionHandler {
         return new ErroResponse("Dados inválidos.", excecao.getErros());
     }
 
+    @ExceptionHandler(ConflitoAgendamentoException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErroResponse conflitoAgendamento(ConflitoAgendamentoException excecao) {
+        if (excecao.getErros().isEmpty()) {
+            return ErroResponse.simples(excecao.getMessage());
+        }
+        return new ErroResponse(excecao.getMessage(), excecao.getErros());
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErroResponse corpoInvalido(HttpMessageNotReadableException excecao) {

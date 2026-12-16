@@ -61,8 +61,13 @@ public class ClienteService {
         cliente.desativar();
     }
 
-    private Cliente buscarAtivo(Long id) {
+    public Cliente buscarAtivo(Long id) {
         return repositorio.findByIdAndAtivoTrue(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
+    }
+
+    public Cliente buscarPorId(Long id) {
+        return repositorio.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
     }
 }

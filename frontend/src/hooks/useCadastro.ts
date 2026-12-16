@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { ApiError } from '../api/http'
+import { ApiError, mensagemDoErro } from '../api/http'
 
 export type CadastroApi<T, I> = {
   listar: () => Promise<T[]>
@@ -13,13 +13,6 @@ type Parametros<T extends { id: number }, I> = {
   formularioInicial: I
   paraFormulario: (item: T) => I
   rotuloItem: (item: T) => string
-}
-
-function mensagemDoErro(erro: unknown): string {
-  if (erro instanceof ApiError) {
-    return erro.payload.mensagem ?? 'Não foi possível concluir a operação.'
-  }
-  return 'Não foi possível conectar à API.'
 }
 
 export function useCadastro<T extends { id: number }, I>({

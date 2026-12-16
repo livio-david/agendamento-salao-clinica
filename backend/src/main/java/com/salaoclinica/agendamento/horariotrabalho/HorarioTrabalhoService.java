@@ -6,6 +6,8 @@ import com.salaoclinica.agendamento.web.RecursoNaoEncontradoException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -80,6 +82,19 @@ public class HorarioTrabalhoService {
     public void excluir(Long profissionalId, Long horarioId) {
         profissionalService.exigirAtivo(profissionalId);
         repositorio.delete(buscarDoProfissional(profissionalId, horarioId));
+    }
+
+    @Transactional(readOnly = true)
+    public boolean cabeEmTurno(Long profissionalId, LocalDateTime inicio, LocalDateTime fim) {
+        int diaSemana = inicio.getDayOfWeek().getValue();
+        LocalDate data = inicio.toLocalDate();
+        return repositorio.findByProfissionalIdAndDiaSemanaOrderByHoraInicioAsc(profissionalId, diaSemana)
+                .stream()
+                .anyMatch(horario -> {
+                    LocalDateTime inicioTurno = data.atTime(horario.getHoraInicio());
+                    LocalDateTime fimTurno = data.atTime(horario.getHoraFim());
+                    return !inicio.isBefore(inicioTurno) && !fim.isAfter(fimTurno);
+                });
     }
 
     private HorarioTrabalho buscarDoProfissional(Long profissionalId, Long horarioId) {

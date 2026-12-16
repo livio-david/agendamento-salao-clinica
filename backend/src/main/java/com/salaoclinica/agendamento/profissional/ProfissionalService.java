@@ -63,8 +63,19 @@ public class ProfissionalService {
         buscarAtivo(id);
     }
 
-    private Profissional buscarAtivo(Long id) {
+    public Profissional buscarAtivo(Long id) {
         return repositorio.findByIdAndAtivoTrue(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
+    }
+
+    @Transactional
+    public Profissional buscarAtivoParaAtualizacao(Long id) {
+        return repositorio.buscarAtivoParaAtualizacao(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
+    }
+
+    public Profissional buscarPorId(Long id) {
+        return repositorio.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));
     }
 }

@@ -13,6 +13,13 @@ export class ApiError extends Error {
   }
 }
 
+export function mensagemDoErro(erro: unknown): string {
+  if (erro instanceof ApiError) {
+    return erro.payload.mensagem ?? 'Não foi possível concluir a operação.'
+  }
+  return 'Não foi possível conectar à API.'
+}
+
 function lerPayload(texto: string): unknown {
   if (!texto) {
     return undefined

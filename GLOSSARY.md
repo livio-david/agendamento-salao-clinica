@@ -16,7 +16,11 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Horário de trabalho (expediente)** — faixa semanal de atendimento de um profissional, identificada por dia da semana (`1` a `7`, segunda a domingo) e por hora de início e fim (`HH:mm`); o profissional pode ter vários turnos no mesmo dia desde que as faixas não se sobreponham.
 
-**Bloqueio** — indisponibilidade pontual de um profissional, com início, fim (`AAAA-MM-DDTHH:mm`) e motivo; não altera o expediente semanal e ainda não é confrontado com agendamentos nesta fase.
+**Bloqueio** — indisponibilidade pontual de um profissional, com início, fim (`AAAA-MM-DDTHH:mm`) e motivo; não altera o expediente semanal e impede agendamentos que se sobreponham a ele.
+
+**Agendamento** — reserva de um serviço para um cliente com um profissional, com início, fim calculado a partir da duração do serviço, status (`AGENDADO` ou `CANCELADO`) e snapshot de duração e preço do serviço.
+
+**Snapshot do serviço** — cópia de `duracaoMinutos` e `preco` no agendamento no momento da criação; mudanças posteriores no serviço não alteram agendamentos existentes, e a troca de serviço na edição gera novo snapshot.
 
 ## How to use this file
 

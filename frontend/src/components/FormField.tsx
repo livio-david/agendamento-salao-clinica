@@ -11,7 +11,7 @@ type FormFieldProps = {
   value: string
   onChange: (valor: string) => void
   error?: string
-  type?: 'text' | 'email' | 'number' | 'textarea' | 'select' | 'time' | 'datetime-local'
+  type?: 'text' | 'email' | 'number' | 'textarea' | 'select' | 'time' | 'date' | 'datetime-local'
   options?: OpcaoCampo[]
   required?: boolean
   placeholder?: string

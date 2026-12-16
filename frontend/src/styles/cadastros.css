@@ -65,6 +65,41 @@
   gap: 16px;
 }
 
+.agenda-filtros-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.agenda-filtros .table-empty {
+  padding: 14px 0 0;
+  text-align: left;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-agendado {
+  background: #e6f2f0;
+  color: var(--color-primary-dark);
+}
+
+.status-cancelado {
+  background: #fdecec;
+  color: var(--color-offline);
+}
+
 .field {
   display: grid;
   gap: 6px;
@@ -219,7 +254,8 @@
 }
 
 @media (max-width: 860px) {
-  .cadastro-grid {
+  .cadastro-grid,
+  .agenda-filtros-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -90,6 +90,14 @@ public class BloqueioService {
         repositorio.delete(buscarDoProfissional(profissionalId, bloqueioId));
     }
 
+    @Transactional(readOnly = true)
+    public boolean existeBloqueioNoIntervalo(Long profissionalId, LocalDateTime inicio, LocalDateTime fim) {
+        return repositorio.existsByProfissionalIdAndInicioLessThanAndFimGreaterThan(
+                profissionalId,
+                fim,
+                inicio);
+    }
+
     private Bloqueio buscarDoProfissional(Long profissionalId, Long bloqueioId) {
         return repositorio.findByIdAndProfissionalId(bloqueioId, profissionalId)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));

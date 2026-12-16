@@ -15,6 +15,7 @@ import { CadastroTable, type ColunaTabela } from '../components/CadastroTable'
 import { ErroBanner } from '../components/ErroBanner'
 import { FormField } from '../components/FormField'
 import { useCadastro } from '../hooks/useCadastro'
+import { formatarDataHora } from '../shared/dataHora'
 
 const DIAS_SEMANA = [
   { valor: '1', rotulo: 'Segunda-feira' },
@@ -57,16 +58,6 @@ const rotuloHorario = (horario: HorarioTrabalho) =>
   `${rotuloDia(horario.diaSemana)} ${horario.horaInicio}–${horario.horaFim}`
 
 const rotuloBloqueio = (bloqueio: Bloqueio) => `${bloqueio.motivo} (${bloqueio.inicio})`
-
-function formatarDataHora(valor: string): string {
-  const [data, hora = ''] = valor.split('T')
-  const partes = data.split('-')
-  if (partes.length !== 3) {
-    return valor
-  }
-  const [ano, mes, dia] = partes
-  return `${dia}/${mes}/${ano} ${hora.slice(0, 5)}`
-}
 
 const colunasHorario: ColunaTabela<HorarioTrabalho>[] = [
   { chave: 'dia', titulo: 'Dia', render: (horario) => rotuloDia(horario.diaSemana) },
