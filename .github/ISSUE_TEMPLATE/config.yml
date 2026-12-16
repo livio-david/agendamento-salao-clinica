@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & ideas
+    url: https://github.com/asad-haider/spec-driven-template/discussions
+    about: Ask how the template works, share a workflow, or float an idea before filing an issue.
+  - name: Template guide
+    url: https://github.com/asad-haider/spec-driven-template/blob/main/docs/TEMPLATE_GUIDE.md
+    about: Read how the template works and why it is shaped this way.

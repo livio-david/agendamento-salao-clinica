@@ -1,0 +1,48 @@
+name: Bug report
+description: A skill, rule, script, or doc in the template behaves wrong or fails on a fresh clone.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please describe what the template did versus what you expected.
+  - type: input
+    id: harness
+    attributes:
+      label: Harness
+      description: Which agent were you running the template in?
+      placeholder: Claude Code / Codex / OpenCode / other (and version)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did the template / skill / script actually do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands / skill invocations, starting from a fresh clone if relevant.
+      placeholder: |
+        1. git clone ... && cd ...
+        2. bash scripts/sync-agent-skills.sh
+        3. Ran /bootstrap-project ...
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: OS, shell, error output, or `bash scripts/check-template.sh` results.
+    validations:
+      required: false

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Skills in .agents/skills and .claude/skills are discovered automatically; only the rules need wiring.
+  "instructions": [".claude/rules/*.md"]
+}
