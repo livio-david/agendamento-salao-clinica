@@ -1,5 +1,6 @@
 import type { Agendamento } from '../api/agendamentos'
 import { formatarHora } from '../shared/dataHora'
+import { WhatsAppButton } from './WhatsAppButton'
 
 type AgendaTableProps = {
   agendamentos: Agendamento[]
@@ -55,14 +56,17 @@ export function AgendaTable({
               </td>
               <td>
                 {agendamento.status === 'AGENDADO' ? (
-                  <button
-                    className="button button-danger button-small"
-                    type="button"
-                    disabled={cancelandoId === agendamento.id}
-                    onClick={() => onCancelar(agendamento.id)}
-                  >
-                    {cancelandoId === agendamento.id ? 'Cancelando...' : 'Cancelar'}
-                  </button>
+                  <div className="table-actions">
+                    <WhatsAppButton agendamento={agendamento} />
+                    <button
+                      className="button button-danger button-small"
+                      type="button"
+                      disabled={cancelandoId === agendamento.id}
+                      onClick={() => onCancelar(agendamento.id)}
+                    >
+                      {cancelandoId === agendamento.id ? 'Cancelando...' : 'Cancelar'}
+                    </button>
+                  </div>
                 ) : (
                   '—'
                 )}

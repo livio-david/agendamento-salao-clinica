@@ -10,6 +10,7 @@ export type Agendamento = {
   servicoNome: string
   clienteId: number
   clienteNome: string
+  clienteTelefone: string
   inicio: string
   fim: string
   status: StatusAgendamento
@@ -35,6 +36,18 @@ export function listarAgendamentos(
     data,
   })
   return apiRequest<Agendamento[]>(`${CAMINHO}?${parametros.toString()}`)
+}
+
+export function listarAgendamentosPeriodo(
+  inicio: string,
+  fim: string,
+  profissionalId?: number,
+): Promise<Agendamento[]> {
+  const parametros = new URLSearchParams({ inicio, fim })
+  if (profissionalId !== undefined) {
+    parametros.set('profissionalId', String(profissionalId))
+  }
+  return apiRequest<Agendamento[]>(`${CAMINHO}/periodo?${parametros.toString()}`)
 }
 
 export function criarAgendamento(formulario: AgendamentoFormulario): Promise<Agendamento> {

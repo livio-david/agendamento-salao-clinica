@@ -1,0 +1,161 @@
+.whatsapp-acao {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  white-space: normal;
+}
+
+.whatsapp-aviso {
+  max-width: 170px;
+  color: var(--color-offline);
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.semana-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.semana-resumo-item {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 24px rgb(20 33 43 / 5%);
+}
+
+.semana-resumo-item span {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+}
+
+.semana-resumo-item strong {
+  font-size: 1.5rem;
+}
+
+.semana-filtros {
+  display: grid;
+  gap: 16px;
+}
+
+.semana-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.semana-navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.semana-periodo {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.semana-filtro-grid {
+  grid-template-columns: minmax(240px, 320px);
+}
+
+.semana-grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.semana-dia {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 180px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.semana-dia-titulo {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.semana-dia-titulo:hover {
+  text-decoration: underline;
+}
+
+.semana-dia-vazio {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.semana-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #f8fbfb;
+}
+
+.semana-card-cancelado {
+  background: #f7f9fa;
+}
+
+.semana-card-cancelado .semana-card-conteudo {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.semana-card-conteudo {
+  display: grid;
+  gap: 2px;
+}
+
+.semana-card p {
+  margin: 0;
+}
+
+.semana-card-horario {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.semana-card-cliente {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.semana-card-detalhe {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.semana-card .button {
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .semana-resumo,
+  .semana-filtro-grid {
+    grid-template-columns: 1fr;
+  }
+}

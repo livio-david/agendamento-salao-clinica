@@ -22,6 +22,10 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Snapshot do serviço** — cópia de `duracaoMinutos` e `preco` no agendamento no momento da criação; mudanças posteriores no serviço não alteram agendamentos existentes, e a troca de serviço na edição gera novo snapshot.
 
+**Agenda semanal** — visão da semana de segunda a domingo com os agendamentos de todos os profissionais ou de um profissional filtrado, incluindo cancelados. O resumo da semana soma os agendamentos `AGENDADO` e seus preços snapshot para calcular a receita prevista.
+
+**Lembrete de WhatsApp** — mensagem pronta com cliente, serviço, profissional, data e hora, aberta pelo botão `WhatsApp` em uma nova aba via link `wa.me`; não há envio automático. O telefone é normalizado removendo caracteres não numéricos, prefixando `55` em números locais de 10 ou 11 dígitos e mantendo números de 12 ou 13 dígitos já iniciados em `55`; outros formatos são inválidos para WhatsApp.
+
 ## How to use this file
 
 - Define each core entity and the relationships between them (what is distinct from what, and why).

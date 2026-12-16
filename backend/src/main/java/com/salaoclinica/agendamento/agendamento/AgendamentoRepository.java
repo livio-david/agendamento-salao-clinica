@@ -9,8 +9,12 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
 
     List<Agendamento> findByProfissionalIdAndInicioGreaterThanEqualAndInicioLessThanOrderByInicioAscIdAsc(
             Long profissionalId,
-            LocalDateTime inicioDia,
-            LocalDateTime fimDia);
+            LocalDateTime inicioPeriodo,
+            LocalDateTime fimPeriodo);
+
+    List<Agendamento> findByInicioGreaterThanEqualAndInicioLessThanOrderByInicioAscIdAsc(
+            LocalDateTime inicioPeriodo,
+            LocalDateTime fimPeriodo);
 
     List<Agendamento> findByProfissionalIdAndStatusAndInicioLessThanAndFimGreaterThan(
             Long profissionalId,

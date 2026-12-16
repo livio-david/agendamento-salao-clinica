@@ -85,6 +85,30 @@ public class AgendamentoService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<AgendamentoResponse> listarPeriodo(
+            String inicioValor,
+            String fimValor,
+            String profissionalIdValor) {
+        PeriodoAgendamento periodo = PeriodoAgendamento.interpretar(
+                inicioValor, fimValor, profissionalIdValor);
+        if (periodo.profissionalId() != null) {
+            profissionalService.exigirAtivo(periodo.profissionalId());
+        }
+        LocalDateTime inicioPeriodo = periodo.inicio().atStartOfDay();
+        LocalDateTime fimPeriodo = periodo.fim().plusDays(1).atStartOfDay();
+        List<Agendamento> encontrados = periodo.profissionalId() == null
+                ? repositorio.findByInicioGreaterThanEqualAndInicioLessThanOrderByInicioAscIdAsc(
+                        inicioPeriodo,
+                        fimPeriodo)
+                : repositorio
+                        .findByProfissionalIdAndInicioGreaterThanEqualAndInicioLessThanOrderByInicioAscIdAsc(
+                                periodo.profissionalId(),
+                                inicioPeriodo,
+                                fimPeriodo);
+        return encontrados.stream().map(this::paraResposta).toList();
+    }
+
     @Transactional
     public AgendamentoResponse criar(AgendamentoRequest requisicao) {
         Profissional profissional = profissionalService.buscarAtivoParaAtualizacao(requisicao.profissionalId());
@@ -105,7 +129,12 @@ public class AgendamentoService {
                 duracaoMinutos,
                 preco);
         Agendamento salvo = repositorio.save(agendamento);
-        return AgendamentoResponse.de(salvo, profissional.getNome(), servico.getNome(), cliente.getNome());
+        return AgendamentoResponse.de(
+                salvo,
+                profissional.getNome(),
+                servico.getNome(),
+                cliente.getNome(),
+                cliente.getTelefone());
     }
 
     @Transactional
@@ -135,7 +164,12 @@ public class AgendamentoService {
                 fim,
                 duracaoMinutos,
                 preco);
-        return AgendamentoResponse.de(agendamento, profissional.getNome(), servico.getNome(), cliente.getNome());
+        return AgendamentoResponse.de(
+                agendamento,
+                profissional.getNome(),
+                servico.getNome(),
+                cliente.getNome(),
+                cliente.getTelefone());
     }
 
     @Transactional
@@ -190,8 +224,13 @@ public class AgendamentoService {
     private AgendamentoResponse paraResposta(Agendamento agendamento) {
         String profissionalNome = profissionalService.buscarPorId(agendamento.getProfissionalId()).getNome();
         String servicoNome = servicoService.buscarPorId(agendamento.getServicoId()).getNome();
-        String clienteNome = clienteService.buscarPorId(agendamento.getClienteId()).getNome();
-        return AgendamentoResponse.de(agendamento, profissionalNome, servicoNome, clienteNome);
+        Cliente cliente = clienteService.buscarPorId(agendamento.getClienteId());
+        return AgendamentoResponse.de(
+                agendamento,
+                profissionalNome,
+                servicoNome,
+                cliente.getNome(),
+                cliente.getTelefone());
     }
 
     private LocalDateTime lerDataHora(String valor) {

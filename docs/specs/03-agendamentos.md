@@ -85,7 +85,7 @@ Out of scope (não fazer nesta fatia):
      `{ "mensagem": "Agendamento não encontrado." }`.
 5. **Resposta e validação:**
    - A resposta expõe `id`, `profissionalId`, `profissionalNome`, `servicoId`, `servicoNome`, `clienteId`,
-     `clienteNome`, `inicio`, `fim`, `status`, `duracaoMinutos` e `preco`.
+     `clienteNome`, `clienteTelefone`, `inicio`, `fim`, `status`, `duracaoMinutos` e `preco`.
    - Erros de validação de entrada seguem `400` com `{ "mensagem": "Dados inválidos.", "erros": { ... } }`.
    - Conflitos de horário com bloqueio ou com outro agendamento `AGENDADO` respondem `409` com
      `{ "mensagem": "Horário indisponível.", "erros": { "inicio": "..." } }`.
@@ -136,6 +136,7 @@ Resposta:
   "servicoNome": "Corte feminino",
   "clienteId": 1,
   "clienteNome": "Maria Lima",
+  "clienteTelefone": "(11) 98888-1111",
   "inicio": "2099-12-21T09:00",
   "fim": "2099-12-21T10:00",
   "status": "AGENDADO",

@@ -21,11 +21,7 @@ type CamposAgendamento = {
   inicio: string
 }
 
-const FORMULARIO_VAZIO: CamposAgendamento = {
-  servicoId: '',
-  clienteId: '',
-  inicio: '',
-}
+const FORMULARIO_VAZIO: CamposAgendamento = { servicoId: '', clienteId: '', inicio: '' }
 
 type ItemComNome = { id: number; nome: string }
 
@@ -34,14 +30,16 @@ function montarOpcoes(itens: ItemComNome[], rotuloVazio: string) {
   return [...vazio, ...itens.map((item) => ({ valor: String(item.id), rotulo: item.nome }))]
 }
 
-export function AgendaPage() {
+type AgendaPageProps = { contextoInicial?: { data: string; profissionalId: string | null } }
+
+export function AgendaPage({ contextoInicial }: AgendaPageProps) {
   const [profissionais, setProfissionais] = useState<Profissional[]>([])
   const [servicos, setServicos] = useState<Servico[]>([])
   const [clientes, setClientes] = useState<Cliente[]>([])
   const [carregandoOpcoes, setCarregandoOpcoes] = useState(true)
 
-  const [profissionalId, setProfissionalId] = useState('')
-  const [data, setData] = useState(dataLocalHoje)
+  const [profissionalId, setProfissionalId] = useState(() => contextoInicial?.profissionalId ?? '')
+  const [data, setData] = useState(() => contextoInicial?.data ?? dataLocalHoje())
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>([])
   const [carregandoAgendamentos, setCarregandoAgendamentos] = useState(false)
   const [cancelandoId, setCancelandoId] = useState<number | null>(null)
@@ -62,9 +60,11 @@ export function AgendaPage() {
         setProfissionais(listaProfissionais)
         setServicos(listaServicos)
         setClientes(listaClientes)
-        if (listaProfissionais.length > 0) {
-          setProfissionalId(String(listaProfissionais[0].id))
-        }
+        setProfissionalId((atual) =>
+          listaProfissionais.some((profissional) => String(profissional.id) === atual)
+            ? atual
+            : (listaProfissionais[0] ? String(listaProfissionais[0].id) : ''),
+        )
       })
       .catch((excecao) => {
         if (ativo) {

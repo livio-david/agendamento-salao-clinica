@@ -3,13 +3,23 @@ import { AgendaPage } from './pages/AgendaPage'
 import { ClientesPage } from './pages/ClientesPage'
 import { InicioPage } from './pages/InicioPage'
 import { ProfissionaisPage } from './pages/ProfissionaisPage'
+import { SemanaPage } from './pages/SemanaPage'
 import { ServicosPage } from './pages/ServicosPage'
 
-type Visualizacao = 'inicio' | 'agenda' | 'profissionais' | 'servicos' | 'clientes'
+type Visualizacao =
+  | 'inicio'
+  | 'agenda'
+  | 'semana'
+  | 'profissionais'
+  | 'servicos'
+  | 'clientes'
+
+type ContextoAgenda = { data: string; profissionalId: string | null; chave: number }
 
 const navegacao: { id: Visualizacao; rotulo: string }[] = [
   { id: 'inicio', rotulo: 'Início' },
   { id: 'agenda', rotulo: 'Agenda' },
+  { id: 'semana', rotulo: 'Semana' },
   { id: 'profissionais', rotulo: 'Profissionais' },
   { id: 'servicos', rotulo: 'Serviços' },
   { id: 'clientes', rotulo: 'Clientes' },
@@ -17,6 +27,21 @@ const navegacao: { id: Visualizacao; rotulo: string }[] = [
 
 export default function App() {
   const [visualizacao, setVisualizacao] = useState<Visualizacao>('inicio')
+  const [contextoAgenda, setContextoAgenda] = useState<ContextoAgenda | null>(null)
+
+  function navegar(destino: Visualizacao) {
+    setContextoAgenda(null)
+    setVisualizacao(destino)
+  }
+
+  function abrirDia(data: string, profissionalId?: number) {
+    setContextoAgenda({
+      data,
+      profissionalId: profissionalId === undefined ? null : String(profissionalId),
+      chave: Date.now(),
+    })
+    setVisualizacao('agenda')
+  }
 
   return (
     <div className="app-shell">
@@ -39,7 +64,7 @@ export default function App() {
                 type="button"
                 className={visualizacao === item.id ? 'nav-button nav-button-active' : 'nav-button'}
                 aria-current={visualizacao === item.id ? 'page' : undefined}
-                onClick={() => setVisualizacao(item.id)}
+                onClick={() => navegar(item.id)}
               >
                 {item.rotulo}
               </button>
@@ -50,7 +75,13 @@ export default function App() {
 
       <main className="main-content">
         {visualizacao === 'inicio' && <InicioPage />}
-        {visualizacao === 'agenda' && <AgendaPage />}
+        {visualizacao === 'agenda' && (
+          <AgendaPage
+            key={contextoAgenda?.chave ?? 'agenda'}
+            contextoInicial={contextoAgenda ?? undefined}
+          />
+        )}
+        {visualizacao === 'semana' && <SemanaPage onAbrirDia={abrirDia} />}
         {visualizacao === 'profissionais' && <ProfissionaisPage />}
         {visualizacao === 'servicos' && <ServicosPage />}
         {visualizacao === 'clientes' && <ClientesPage />}

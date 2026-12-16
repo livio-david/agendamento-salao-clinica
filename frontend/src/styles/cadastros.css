@@ -159,6 +159,7 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .button:disabled {
@@ -243,6 +244,8 @@
 
 .table-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 8px;
 }
 

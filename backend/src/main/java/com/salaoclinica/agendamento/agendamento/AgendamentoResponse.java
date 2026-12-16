@@ -11,6 +11,7 @@ public record AgendamentoResponse(
         String servicoNome,
         Long clienteId,
         String clienteNome,
+        String clienteTelefone,
         String inicio,
         String fim,
         StatusAgendamento status,
@@ -24,7 +25,8 @@ public record AgendamentoResponse(
             Agendamento agendamento,
             String profissionalNome,
             String servicoNome,
-            String clienteNome) {
+            String clienteNome,
+            String clienteTelefone) {
         return new AgendamentoResponse(
                 agendamento.getId(),
                 agendamento.getProfissionalId(),
@@ -33,6 +35,7 @@ public record AgendamentoResponse(
                 servicoNome,
                 agendamento.getClienteId(),
                 clienteNome,
+                clienteTelefone,
                 agendamento.getInicio().format(FORMATO_DATA_HORA),
                 agendamento.getFim().format(FORMATO_DATA_HORA),
                 agendamento.getStatus(),

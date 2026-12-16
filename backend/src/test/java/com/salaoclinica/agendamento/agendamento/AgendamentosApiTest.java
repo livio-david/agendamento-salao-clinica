@@ -35,6 +35,7 @@ class AgendamentosApiTest extends AgendamentoApiTestBase {
                 .andExpect(jsonPath("$.profissionalNome").value("Ana Souza"))
                 .andExpect(jsonPath("$.servicoNome").value("Corte feminino"))
                 .andExpect(jsonPath("$.clienteNome").value("Maria Lima"))
+                .andExpect(jsonPath("$.clienteTelefone").value("(11) 98888-1111"))
                 .andExpect(jsonPath("$.inicio").value(DIA + "T09:00"))
                 .andExpect(jsonPath("$.fim").value(DIA + "T10:00"))
                 .andExpect(jsonPath("$.status").value("AGENDADO"))

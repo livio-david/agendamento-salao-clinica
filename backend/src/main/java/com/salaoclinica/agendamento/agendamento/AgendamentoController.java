@@ -31,6 +31,14 @@ public class AgendamentoController {
         return servico.listar(profissionalId, data);
     }
 
+    @GetMapping("/periodo")
+    public List<AgendamentoResponse> listarPeriodo(
+            @RequestParam(required = false) String inicio,
+            @RequestParam(required = false) String fim,
+            @RequestParam(required = false) String profissionalId) {
+        return servico.listarPeriodo(inicio, fim, profissionalId);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AgendamentoResponse criar(@Valid @RequestBody AgendamentoRequest requisicao) {
