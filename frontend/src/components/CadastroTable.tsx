@@ -1,0 +1,77 @@
+import type { ReactNode } from 'react'
+
+export type ColunaTabela<T> = {
+  chave: string
+  titulo: string
+  render: (item: T) => ReactNode
+}
+
+type CadastroTableProps<T extends { id: number }> = {
+  itens: T[]
+  colunas: ColunaTabela<T>[]
+  carregando: boolean
+  mensagemVazia: string
+  onEditar: (item: T) => void
+  onExcluir: (item: T) => void
+}
+
+export function CadastroTable<T extends { id: number }>({
+  itens,
+  colunas,
+  carregando,
+  mensagemVazia,
+  onEditar,
+  onExcluir,
+}: CadastroTableProps<T>) {
+  if (carregando) {
+    return <p className="table-empty">Carregando...</p>
+  }
+
+  if (itens.length === 0) {
+    return <p className="table-empty">{mensagemVazia}</p>
+  }
+
+  return (
+    <div className="table-wrap">
+      <table className="cadastro-table">
+        <thead>
+          <tr>
+            {colunas.map((coluna) => (
+              <th key={coluna.chave} scope="col">
+                {coluna.titulo}
+              </th>
+            ))}
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {itens.map((item) => (
+            <tr key={item.id}>
+              {colunas.map((coluna) => (
+                <td key={coluna.chave}>{coluna.render(item)}</td>
+              ))}
+              <td>
+                <div className="table-actions">
+                  <button
+                    className="button button-ghost button-small"
+                    type="button"
+                    onClick={() => onEditar(item)}
+                  >
+                    Editar
+                  </button>
+                  <button
+                    className="button button-danger button-small"
+                    type="button"
+                    onClick={() => onExcluir(item)}
+                  >
+                    Excluir
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

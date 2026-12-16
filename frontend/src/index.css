@@ -50,6 +50,14 @@ body {
   padding: 18px 0;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
   gap: 14px;
 }
 
@@ -75,6 +83,39 @@ body {
   margin: 2px 0 0;
   color: var(--color-muted);
   font-size: 0.82rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.nav-button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  background: #eef3f6;
+  color: var(--color-text);
+}
+
+.nav-button-active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.nav-button-active:hover {
+  background: var(--color-primary-dark);
+  color: #ffffff;
 }
 
 .main-content {

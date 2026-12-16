@@ -8,6 +8,7 @@ superseding ADR** (never an inline rewrite). Template: [TEMPLATE.md](./TEMPLATE.
 | ADR | Decision | Status |
 |---|---|---|
 | [ADR-0001](./0001-technology-stack.md) | Escolha da Stack Tecnológica e Arquitetura | Accepted |
+| [ADR-0002](./0002-exclusao-logica-cadastros.md) | Exclusão lógica nos cadastros base | Accepted |
 
 Related: open questions in [`../OPEN_DECISIONS.md`](../OPEN_DECISIONS.md); vocabulary in
 [`../../../GLOSSARY.md`](../../../GLOSSARY.md); contracts in [`../../../packages/`](../../../packages/).

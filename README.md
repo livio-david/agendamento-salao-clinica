@@ -149,4 +149,6 @@ Espaço reservado para capturas de tela da agenda diária, agenda semanal e gera
 
 - [Backlog](docs/backlog/BACKLOG.md)
 - [ADR-0001 — Stack](docs/decisions/adr/0001-technology-stack.md)
+- [ADR-0002 — Exclusão lógica nos cadastros](docs/decisions/adr/0002-exclusao-logica-cadastros.md)
 - [Spec da Fatia 0](docs/specs/00-scaffold.md)
+- [Spec da Fatia 1 — Cadastros base](docs/specs/01-cadastros-base.md)
