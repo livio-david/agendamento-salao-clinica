@@ -1,12 +1,18 @@
 import type { ChangeEvent } from 'react'
 
+export type OpcaoCampo = {
+  valor: string
+  rotulo: string
+}
+
 type FormFieldProps = {
   label: string
   name: string
   value: string
   onChange: (valor: string) => void
   error?: string
-  type?: 'text' | 'email' | 'number' | 'textarea'
+  type?: 'text' | 'email' | 'number' | 'textarea' | 'select' | 'time' | 'datetime-local'
+  options?: OpcaoCampo[]
   required?: boolean
   placeholder?: string
   step?: string
@@ -20,31 +26,47 @@ export function FormField({
   onChange,
   error,
   type = 'text',
+  options,
   required,
   placeholder,
   step,
   min,
 }: FormFieldProps) {
   const id = `campo-${name}`
-  const props = {
+  const propsComuns = {
     id,
     name,
     value,
     required,
-    placeholder,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': error ? `${id}-erro` : undefined,
-    onChange: (evento: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      onChange(evento.target.value),
   }
+  const aoAlterar = (
+    evento: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => onChange(evento.target.value)
 
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {type === 'textarea' ? (
-        <textarea {...props} rows={3} />
+        <textarea {...propsComuns} placeholder={placeholder} onChange={aoAlterar} rows={3} />
+      ) : type === 'select' ? (
+        <select {...propsComuns} onChange={aoAlterar}>
+          {(options ?? []).map((opcao) => (
+            <option key={opcao.valor} value={opcao.valor}>
+              {opcao.rotulo}
+            </option>
+          ))}
+        </select>
       ) : (
-        <input {...props} type={type} step={step} min={min} />
+        <input
+          {...propsComuns}
+          type={type}
+          step={step}
+          min={min}
+          placeholder={placeholder}
+          onChange={aoAlterar}
+        />
       )}
       {error && (
         <span className="field-error" id={`${id}-erro`}>

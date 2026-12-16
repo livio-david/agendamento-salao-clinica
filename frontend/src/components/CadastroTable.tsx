@@ -6,6 +6,11 @@ export type ColunaTabela<T> = {
   render: (item: T) => ReactNode
 }
 
+export type AcaoExtraTabela<T> = {
+  rotulo: string
+  onAcionar: (item: T) => void
+}
+
 type CadastroTableProps<T extends { id: number }> = {
   itens: T[]
   colunas: ColunaTabela<T>[]
@@ -13,6 +18,7 @@ type CadastroTableProps<T extends { id: number }> = {
   mensagemVazia: string
   onEditar: (item: T) => void
   onExcluir: (item: T) => void
+  acoesExtras?: AcaoExtraTabela<T>[]
 }
 
 export function CadastroTable<T extends { id: number }>({
@@ -22,6 +28,7 @@ export function CadastroTable<T extends { id: number }>({
   mensagemVazia,
   onEditar,
   onExcluir,
+  acoesExtras,
 }: CadastroTableProps<T>) {
   if (carregando) {
     return <p className="table-empty">Carregando...</p>
@@ -52,6 +59,16 @@ export function CadastroTable<T extends { id: number }>({
               ))}
               <td>
                 <div className="table-actions">
+                  {acoesExtras?.map((acao) => (
+                    <button
+                      key={acao.rotulo}
+                      className="button button-ghost button-small"
+                      type="button"
+                      onClick={() => acao.onAcionar(item)}
+                    >
+                      {acao.rotulo}
+                    </button>
+                  ))}
                   <button
                     className="button button-ghost button-small"
                     type="button"

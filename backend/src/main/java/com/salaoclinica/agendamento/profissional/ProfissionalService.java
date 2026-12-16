@@ -59,6 +59,10 @@ public class ProfissionalService {
         profissional.desativar();
     }
 
+    public void exigirAtivo(Long id) {
+        buscarAtivo(id);
+    }
+
     private Profissional buscarAtivo(Long id) {
         return repositorio.findByIdAndAtivoTrue(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(MENSAGEM_NAO_ENCONTRADO));

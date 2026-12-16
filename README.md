@@ -152,3 +152,4 @@ Espaço reservado para capturas de tela da agenda diária, agenda semanal e gera
 - [ADR-0002 — Exclusão lógica nos cadastros](docs/decisions/adr/0002-exclusao-logica-cadastros.md)
 - [Spec da Fatia 0](docs/specs/00-scaffold.md)
 - [Spec da Fatia 1 — Cadastros base](docs/specs/01-cadastros-base.md)
+- [Spec da Fatia 2 — Expediente e bloqueios](docs/specs/02-expediente-bloqueios.md)

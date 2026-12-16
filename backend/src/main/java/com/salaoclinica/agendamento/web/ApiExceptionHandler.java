@@ -30,6 +30,12 @@ public class ApiExceptionHandler {
         return new ErroResponse("Dados inválidos.", erros);
     }
 
+    @ExceptionHandler(DadosInvalidosException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErroResponse regraInvalida(DadosInvalidosException excecao) {
+        return new ErroResponse("Dados inválidos.", excecao.getErros());
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErroResponse corpoInvalido(HttpMessageNotReadableException excecao) {

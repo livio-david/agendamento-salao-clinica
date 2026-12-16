@@ -14,6 +14,10 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Exclusão lógica** — remoção operacional que marca o registro como inativo (`ativo = false`) em vez de apagá-lo; registros inativos não aparecem nas listagens nem nas consultas por id.
 
+**Horário de trabalho (expediente)** — faixa semanal de atendimento de um profissional, identificada por dia da semana (`1` a `7`, segunda a domingo) e por hora de início e fim (`HH:mm`); o profissional pode ter vários turnos no mesmo dia desde que as faixas não se sobreponham.
+
+**Bloqueio** — indisponibilidade pontual de um profissional, com início, fim (`AAAA-MM-DDTHH:mm`) e motivo; não altera o expediente semanal e ainda não é confrontado com agendamentos nesta fase.
+
 ## How to use this file
 
 - Define each core entity and the relationships between them (what is distinct from what, and why).

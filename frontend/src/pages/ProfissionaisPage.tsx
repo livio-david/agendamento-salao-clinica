@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   profissionaisApi,
   type Profissional,
@@ -8,6 +9,7 @@ import { CadastroTable, type ColunaTabela } from '../components/CadastroTable'
 import { ErroBanner } from '../components/ErroBanner'
 import { FormField } from '../components/FormField'
 import { useCadastro } from '../hooks/useCadastro'
+import { ProfissionalExpedientePage } from './ProfissionalExpedientePage'
 
 const FORMULARIO_VAZIO: ProfissionalFormulario = {
   nome: '',
@@ -34,12 +36,22 @@ const colunas: ColunaTabela<Profissional>[] = [
 ]
 
 export function ProfissionaisPage() {
+  const [profissionalEmExpediente, setProfissionalEmExpediente] = useState<Profissional | null>(null)
   const cadastro = useCadastro({
     api: profissionaisApi,
     formularioInicial: FORMULARIO_VAZIO,
     paraFormulario,
     rotuloItem,
   })
+
+  if (profissionalEmExpediente) {
+    return (
+      <ProfissionalExpedientePage
+        profissional={profissionalEmExpediente}
+        onVoltar={() => setProfissionalEmExpediente(null)}
+      />
+    )
+  }
 
   return (
     <section className="cadastro-page">
@@ -101,6 +113,9 @@ export function ProfissionaisPage() {
             mensagemVazia="Nenhum profissional cadastrado ainda."
             onEditar={cadastro.iniciarEdicao}
             onExcluir={cadastro.excluir}
+            acoesExtras={[
+              { rotulo: 'Expediente', onAcionar: setProfissionalEmExpediente },
+            ]}
           />
         </div>
       </div>
