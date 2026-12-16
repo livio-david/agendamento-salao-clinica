@@ -107,7 +107,7 @@ export function ClientesPage() {
             itens={cadastro.itens}
             colunas={colunas}
             carregando={cadastro.carregando}
-            mensagemVazia="Nenhum cliente cadastrado ainda."
+            mensagemVazia="Nenhum cliente cadastrado ainda. Cadastre o primeiro cliente para usar nos agendamentos."
             onEditar={cadastro.iniciarEdicao}
             onExcluir={cadastro.excluir}
           />

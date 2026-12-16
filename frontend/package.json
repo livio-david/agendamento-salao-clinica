@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/whatsapp.test.ts"
+    "test": "node --test tests/whatsapp.test.ts tests/cores.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

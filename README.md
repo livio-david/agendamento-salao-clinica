@@ -97,6 +97,14 @@ mutantes. O login limita cinco falhas seguidas por e-mail normalizado + IP, bloq
 15 minutos com `429`; login correto zera o contador. Esse controle é em memória e vale para uma única
 instância do backend.
 
+## Identidade visual
+
+Cores, tipografia, espaçamentos, raios, sombras, foco e movimento ficam em `frontend/src/styles/tema.css`;
+os demais estilos consomem esses tokens. No desktop, o app autenticado usa barra lateral escura; no celular,
+topo compacto e navegação inferior com alvos de toque de 44px. A cor de cada profissional é derivada do seu
+`id` por `corDoProfissional` em `frontend/src/shared/cores.ts`, sem persistência no banco, e aparece na
+`Agenda` e na `Semana`.
+
 ## Verificação
 
 ```bash
@@ -121,4 +129,4 @@ Endpoint de status: `GET http://localhost:8080/api/status` retorna
 
 - [Backlog](docs/backlog/BACKLOG.md) · [Glossário](GLOSSARY.md)
 - [ADR-0001 — Stack](docs/decisions/adr/0001-technology-stack.md) · [ADR-0002 — Exclusão lógica](docs/decisions/adr/0002-exclusao-logica-cadastros.md)
-- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md)
+- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md)

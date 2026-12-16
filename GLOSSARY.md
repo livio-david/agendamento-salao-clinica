@@ -34,6 +34,10 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Rate limit de login** — bloqueio de 15 minutos após cinco falhas seguidas de login para o mesmo e-mail normalizado e IP. O contador fica em memória por instância, é zerado em login bem-sucedido e não revela se o e-mail existe.
 
+**Cor do profissional** — cor estável derivada do `id` do profissional pela função pura `corDoProfissional` sobre a paleta fixa `PALETA_PROFISSIONAIS` em `frontend/src/shared/cores.ts`; identifica o profissional na `Agenda` e na `Semana` sem persistência no banco.
+
+**Identidade visual** — padrão de aparência centralizado em `frontend/src/styles/tema.css`, com fundo off-white, cards brancos arredondados, barra lateral escura em verde-petróleo, destaque único terracota e tipografia do sistema.
+
 ## How to use this file
 
 - Define each core entity and the relationships between them (what is distinct from what, and why).

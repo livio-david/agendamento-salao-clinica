@@ -17,6 +17,13 @@ export function dataLocalHoje(): string {
   return formatarDataIso(new Date())
 }
 
+export function horaLocalAgora(): string {
+  const agora = new Date()
+  const hora = String(agora.getHours()).padStart(2, '0')
+  const minuto = String(agora.getMinutes()).padStart(2, '0')
+  return `${hora}:${minuto}`
+}
+
 export function adicionarDias(dataIso: string, dias: number): string {
   const data = interpretarDataLocal(dataIso)
   data.setDate(data.getDate() + dias)
@@ -56,4 +63,31 @@ function formatarDataIso(data: Date): string {
   const mes = String(data.getMonth() + 1).padStart(2, '0')
   const dia = String(data.getDate()).padStart(2, '0')
   return `${data.getFullYear()}-${mes}-${dia}`
+}
+
+const DIA_SEM_AGENDAMENTO = [
+  'neste domingo',
+  'nesta segunda',
+  'nesta terça',
+  'nesta quarta',
+  'nesta quinta',
+  'nesta sexta',
+  'neste sábado',
+]
+
+export function mensagemDiaSemAgendamentos(dataIso: string): string {
+  const partes = dataIso.split('-').map(Number)
+  if (partes.length !== 3 || partes.some((parte) => !Number.isInteger(parte))) {
+    return 'Nenhum agendamento nesta data.'
+  }
+  const [ano, mes, dia] = partes
+  const data = new Date(ano, mes - 1, dia)
+  if (
+    data.getFullYear() !== ano ||
+    data.getMonth() !== mes - 1 ||
+    data.getDate() !== dia
+  ) {
+    return 'Nenhum agendamento nesta data.'
+  }
+  return `Nenhum agendamento ${DIA_SEM_AGENDAMENTO[data.getDay()]}.`
 }

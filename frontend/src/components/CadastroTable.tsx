@@ -31,11 +31,11 @@ export function CadastroTable<T extends { id: number }>({
   acoesExtras,
 }: CadastroTableProps<T>) {
   if (carregando) {
-    return <p className="table-empty">Carregando...</p>
+    return <p className="empty-state">Carregando...</p>
   }
 
   if (itens.length === 0) {
-    return <p className="table-empty">{mensagemVazia}</p>
+    return <p className="empty-state">{mensagemVazia}</p>
   }
 
   return (
@@ -62,7 +62,7 @@ export function CadastroTable<T extends { id: number }>({
                   {acoesExtras?.map((acao) => (
                     <button
                       key={acao.rotulo}
-                      className="button button-ghost button-small"
+                      className="button button-secondary button-small"
                       type="button"
                       onClick={() => acao.onAcionar(item)}
                     >
@@ -70,7 +70,7 @@ export function CadastroTable<T extends { id: number }>({
                     </button>
                   ))}
                   <button
-                    className="button button-ghost button-small"
+                    className="button button-secondary button-small"
                     type="button"
                     onClick={() => onEditar(item)}
                   >

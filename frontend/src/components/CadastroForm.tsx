@@ -26,7 +26,7 @@ export function CadastroForm({
           {salvando ? 'Salvando...' : editando ? 'Salvar alterações' : 'Cadastrar'}
         </button>
         {editando && (
-          <button className="button button-ghost" type="button" onClick={onCancelar}>
+          <button className="button button-secondary" type="button" onClick={onCancelar}>
             Cancelar
           </button>
         )}

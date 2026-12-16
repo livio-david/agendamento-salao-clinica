@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { login, type UsuarioLogado } from '../api/auth'
 import { mensagemDoErro } from '../api/http'
+import { Brand } from '../components/Brand'
 
 type LoginPageProps = {
   onLogin: (usuario: UsuarioLogado) => void
@@ -30,13 +31,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
     <main className="auth-page">
       <section className="auth-card">
         <div className="auth-brand">
-          <span className="brand-mark" aria-hidden="true">
-            AF
-          </span>
-          <div>
-            <p className="brand-name">Agendamento Fácil</p>
-            <p className="brand-subtitle">Salão &amp; Clínica</p>
-          </div>
+          <Brand />
         </div>
 
         <h1>Acesso do dono</h1>

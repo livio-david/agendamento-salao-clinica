@@ -240,7 +240,7 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
             required
           />
         </div>
-        {carregandoOpcoes && <p className="table-empty">Carregando opções...</p>}
+        {carregandoOpcoes && <p className="empty-state empty-state-inline">Carregando opções...</p>}
       </div>
 
       <div className="cadastro-grid">
@@ -286,6 +286,7 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
         <div className="cadastro-list">
           <h2>Agendamentos do dia</h2>
           <AgendaTable
+            data={data}
             agendamentos={agendamentos}
             carregando={carregandoAgendamentos}
             cancelandoId={cancelandoId}

@@ -110,7 +110,7 @@ export function ProfissionaisPage() {
             itens={cadastro.itens}
             colunas={colunas}
             carregando={cadastro.carregando}
-            mensagemVazia="Nenhum profissional cadastrado ainda."
+            mensagemVazia="Nenhum profissional cadastrado ainda. Use o formulário para adicionar o primeiro."
             onEditar={cadastro.iniciarEdicao}
             onExcluir={cadastro.excluir}
             acoesExtras={[

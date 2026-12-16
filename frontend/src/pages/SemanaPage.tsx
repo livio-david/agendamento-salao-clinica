@@ -126,21 +126,21 @@ export function SemanaPage({ onAbrirDia }: SemanaPageProps) {
         <div className="semana-controles">
           <div className="semana-navegacao">
             <button
-              className="button button-ghost button-small"
+              className="button button-secondary button-small"
               type="button"
               onClick={() => setDataReferencia(adicionarDias(dataReferencia, -7))}
             >
               Semana anterior
             </button>
             <button
-              className="button button-ghost button-small"
+              className="button button-secondary button-small"
               type="button"
               onClick={() => setDataReferencia(dataLocalHoje())}
             >
               Essa semana
             </button>
             <button
-              className="button button-ghost button-small"
+              className="button button-secondary button-small"
               type="button"
               onClick={() => setDataReferencia(adicionarDias(dataReferencia, 7))}
             >
@@ -167,7 +167,7 @@ export function SemanaPage({ onAbrirDia }: SemanaPageProps) {
       </div>
 
       {carregando ? (
-        <p className="table-empty">Carregando...</p>
+        <p className="empty-state">Carregando agendamentos da semana...</p>
       ) : (
         <SemanaGrade dias={dias} agendamentos={agendamentos} onAbrirDia={abrirDia} />
       )}

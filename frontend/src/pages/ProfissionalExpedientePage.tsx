@@ -112,7 +112,7 @@ export function ProfissionalExpedientePage({
             Defina os turnos semanais de atendimento e os bloqueios pontuais deste profissional.
           </p>
         </div>
-        <button className="button button-ghost" type="button" onClick={onVoltar}>
+        <button className="button button-secondary" type="button" onClick={onVoltar}>
           Voltar aos profissionais
         </button>
       </header>
@@ -163,7 +163,7 @@ export function ProfissionalExpedientePage({
               itens={horarios.itens}
               colunas={colunasHorario}
               carregando={horarios.carregando}
-              mensagemVazia="Nenhum horário de trabalho cadastrado ainda."
+              mensagemVazia="Nenhum horário de trabalho cadastrado ainda. Adicione os turnos de atendimento deste profissional."
               onEditar={horarios.iniciarEdicao}
               onExcluir={horarios.excluir}
             />
@@ -216,7 +216,7 @@ export function ProfissionalExpedientePage({
               itens={bloqueios.itens}
               colunas={colunasBloqueio}
               carregando={bloqueios.carregando}
-              mensagemVazia="Nenhum bloqueio cadastrado ainda."
+              mensagemVazia="Nenhum bloqueio cadastrado ainda. Registre férias, atestados ou pausas pontuais."
               onEditar={bloqueios.iniciarEdicao}
               onExcluir={bloqueios.excluir}
             />

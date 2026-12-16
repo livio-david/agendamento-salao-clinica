@@ -1,85 +1,68 @@
 .auth-page {
-  min-height: 100vh;
   display: grid;
+  min-height: 100vh;
+  padding: var(--espaco-8) var(--espaco-4);
   place-items: center;
-  padding: 32px 20px;
-  background:
-    radial-gradient(circle at top left, rgb(15 118 110 / 12%), transparent 42%),
-    var(--color-bg);
+  background: var(--cor-fundo);
 }
 
 .auth-card {
   width: min(420px, 100%);
-  padding: 32px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  padding: var(--espaco-8);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-card);
 }
 
 .auth-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: var(--espaco-6);
+}
+
+.auth-brand .brand-subtitle {
+  color: var(--cor-texto-suave);
 }
 
 .auth-card h1 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--espaco-2);
   font-size: 1.65rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .auth-subtitle {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--cor-texto-suave);
   line-height: 1.55;
 }
 
 .auth-form {
   display: grid;
-  gap: 16px;
-  margin-top: 24px;
+  gap: var(--espaco-4);
+  margin-top: var(--espaco-6);
 }
 
 .auth-submit {
   width: 100%;
+  min-height: var(--altura-toque);
   padding: 12px 16px;
 }
 
 .auth-loading {
-  min-height: 100vh;
   display: grid;
+  min-height: 100vh;
   place-items: center;
-  color: var(--color-muted);
-  font-weight: 600;
-}
-
-.topbar-acoes {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.usuario-email {
-  color: var(--color-muted);
-  font-size: 0.84rem;
-}
-
-.botao-sair {
-  border-color: var(--color-border);
+  color: var(--cor-texto-suave);
+  background: var(--cor-fundo);
+  font-weight: 700;
 }
 
 .erro-sessao {
-  margin-bottom: 20px;
+  margin-bottom: var(--espaco-4);
 }
 
 @media (max-width: 520px) {
   .auth-card {
-    padding: 24px 20px;
-  }
-
-  .topbar-acoes {
-    width: 100%;
-    justify-content: space-between;
+    padding: var(--espaco-6) var(--espaco-5);
   }
 }

@@ -14,7 +14,7 @@ export function WhatsAppButton({ agendamento }: WhatsAppButtonProps) {
   if (!link) {
     return (
       <span className="whatsapp-acao">
-        <button className="button button-ghost button-small" type="button" disabled>
+        <button className="button button-secondary button-small" type="button" disabled>
           WhatsApp
         </button>
         <span className="whatsapp-aviso">Telefone inválido para WhatsApp</span>
@@ -23,7 +23,7 @@ export function WhatsAppButton({ agendamento }: WhatsAppButtonProps) {
   }
 
   return (
-    <a className="button button-ghost button-small" href={link} target="_blank" rel="noreferrer">
+    <a className="button button-secondary button-small" href={link} target="_blank" rel="noreferrer">
       WhatsApp
     </a>
   )

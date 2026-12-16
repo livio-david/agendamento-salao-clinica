@@ -8,6 +8,7 @@ import { SemanaPage } from './pages/SemanaPage'
 import { ServicosPage } from './pages/ServicosPage'
 import { buscarUsuarioLogado, logout, type UsuarioLogado } from './api/auth'
 import { ApiError, EVENTO_NAO_AUTENTICADO, mensagemDoErro } from './api/http'
+import { Brand } from './components/Brand'
 
 type Visualizacao =
   | 'inicio'
@@ -111,64 +112,70 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <div className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              AF
+      <aside className="sidebar">
+        <Brand />
+
+        <nav className="main-nav" aria-label="Navegação principal">
+          {navegacao.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={visualizacao === item.id ? 'nav-button nav-button-active' : 'nav-button'}
+              aria-current={visualizacao === item.id ? 'page' : undefined}
+              onClick={() => navegar(item.id)}
+            >
+              {item.rotulo}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-rodape">
+          <span className="usuario-email" title={usuario.email}>
+            {usuario.email}
+          </span>
+          <button type="button" className="button button-secondary" onClick={sair}>
+            Sair
+          </button>
+        </div>
+      </aside>
+
+      <div className="workspace">
+        <header className="mobile-topbar">
+          <Brand />
+          <div className="mobile-usuario">
+            <span className="usuario-email" title={usuario.email}>
+              {usuario.email}
             </span>
-            <div>
-              <p className="brand-name">Agendamento Fácil</p>
-              <p className="brand-subtitle">Salão &amp; Clínica</p>
-            </div>
-          </div>
-
-          <nav className="main-nav" aria-label="Navegação principal">
-            {navegacao.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={visualizacao === item.id ? 'nav-button nav-button-active' : 'nav-button'}
-                aria-current={visualizacao === item.id ? 'page' : undefined}
-                onClick={() => navegar(item.id)}
-              >
-                {item.rotulo}
-              </button>
-            ))}
-          </nav>
-
-          <div className="topbar-acoes">
-            <span className="usuario-email">{usuario.email}</span>
-            <button type="button" className="nav-button botao-sair" onClick={sair}>
+            <button type="button" className="button button-secondary button-small" onClick={sair}>
               Sair
             </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <main className="main-content">
-        {erroSessao && (
-          <p className="alert alert-error erro-sessao" role="alert">
-            {erroSessao}
-          </p>
-        )}
+        <main className="main-content">
+          {erroSessao && (
+            <p className="alert alert-error erro-sessao" role="alert">
+              {erroSessao}
+            </p>
+          )}
 
-        {visualizacao === 'inicio' && <InicioPage />}
-        {visualizacao === 'agenda' && (
-          <AgendaPage
-            key={contextoAgenda?.chave ?? 'agenda'}
-            contextoInicial={contextoAgenda ?? undefined}
-          />
-        )}
-        {visualizacao === 'semana' && <SemanaPage onAbrirDia={abrirDia} />}
-        {visualizacao === 'profissionais' && <ProfissionaisPage />}
-        {visualizacao === 'servicos' && <ServicosPage />}
-        {visualizacao === 'clientes' && <ClientesPage />}
-      </main>
+          {visualizacao === 'inicio' && <InicioPage />}
+          {visualizacao === 'agenda' && (
+            <AgendaPage
+              key={contextoAgenda?.chave ?? 'agenda'}
+              contextoInicial={contextoAgenda ?? undefined}
+            />
+          )}
+          {visualizacao === 'semana' && <SemanaPage onAbrirDia={abrirDia} />}
+          {visualizacao === 'profissionais' && <ProfissionaisPage />}
+          {visualizacao === 'servicos' && <ServicosPage />}
+          {visualizacao === 'clientes' && <ClientesPage />}
+        </main>
 
-      <footer className="footer">
-        <p>Agendamento Fácil — cadastros base prontos para as próximas fatias.</p>
-      </footer>
+        <footer className="footer">
+          <p>Agendamento Fácil — cadastros base prontos para as próximas fatias.</p>
+        </footer>
+      </div>
     </div>
   )
 }

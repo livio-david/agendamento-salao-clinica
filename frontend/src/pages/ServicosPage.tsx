@@ -109,7 +109,7 @@ export function ServicosPage() {
             itens={cadastro.itens}
             colunas={colunas}
             carregando={cadastro.carregando}
-            mensagemVazia="Nenhum serviço cadastrado ainda."
+            mensagemVazia="Nenhum serviço cadastrado ainda. Cadastre o primeiro serviço com nome, duração e preço."
             onEditar={cadastro.iniciarEdicao}
             onExcluir={cadastro.excluir}
           />
