@@ -8,7 +8,8 @@
 Dar identidade própria ao produto com o nome **Agenda Viva** e a tagline **"Seu salão com a agenda sempre
 viva"**, aplicando a marca em SVG próprio, login com presença de marca, cards ilustrados para os cadastros,
 estados vazios com ilustração no traço da marca e a tela `Início` como painel do dia. A entrega aproveita
-apenas dados e endpoints já existentes, sem alterar regra de negócio, API nem banco.
+apenas dados e endpoints já existentes, sem alterar regra de negócio, API nem banco. A página pública de
+apresentação do produto é detalhada na [spec 09](09-tela-apresentacao.md).
 
 ### Scope
 

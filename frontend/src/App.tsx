@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AgendaPage } from './pages/AgendaPage'
+import { ApresentacaoPage } from './pages/ApresentacaoPage'
 import { ClientesPage } from './pages/ClientesPage'
 import { InicioPage } from './pages/InicioPage'
 import { LoginPage } from './pages/LoginPage'
@@ -27,6 +28,8 @@ type ContextoAgenda = {
 }
 type EstadoAutenticacao = 'verificando' | 'autenticado' | 'anonimo'
 
+const ROTA_APRESENTACAO = '/apresentacao'
+
 const navegacao: { id: Visualizacao; rotulo: string }[] = [
   { id: 'inicio', rotulo: 'Início' },
   { id: 'agenda', rotulo: 'Agenda' },
@@ -36,12 +39,28 @@ const navegacao: { id: Visualizacao; rotulo: string }[] = [
   { id: 'clientes', rotulo: 'Clientes' },
 ]
 
+function lerRota(): string {
+  const { pathname } = window.location
+  const caminho = pathname.replace(/\/+$/, '')
+  return caminho || '/'
+}
+
 export default function App() {
+  const [rota, setRota] = useState(lerRota)
   const [visualizacao, setVisualizacao] = useState<Visualizacao>('inicio')
   const [contextoAgenda, setContextoAgenda] = useState<ContextoAgenda | null>(null)
   const [estadoAutenticacao, setEstadoAutenticacao] = useState<EstadoAutenticacao>('verificando')
   const [usuario, setUsuario] = useState<UsuarioLogado | null>(null)
   const [erroSessao, setErroSessao] = useState<string | null>(null)
+
+  useEffect(() => {
+    function aoMudarRota() {
+      setRota(lerRota())
+    }
+
+    window.addEventListener('popstate', aoMudarRota)
+    return () => window.removeEventListener('popstate', aoMudarRota)
+  }, [])
 
   useEffect(() => {
     let ativo = true
@@ -116,6 +135,17 @@ export default function App() {
       }
       setErroSessao(mensagemDoErro(erro))
     }
+  }
+
+  function abrirLogin() {
+    if (rota !== '/') {
+      window.history.pushState({}, '', '/')
+      setRota('/')
+    }
+  }
+
+  if (rota === ROTA_APRESENTACAO) {
+    return <ApresentacaoPage onEntrar={abrirLogin} />
   }
 
   if (estadoAutenticacao === 'verificando') {

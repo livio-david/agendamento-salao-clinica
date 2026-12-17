@@ -44,6 +44,10 @@ The project's domain vocabulary — the opinionated terms code and docs MUST use
 
 **Dados de demonstração (seed demo)** — catálogo fictício criado na inicialização apenas com `DEMO_SEED=true`, relativo ao dia atual e registrado em `demo_seed_registro`; é idempotente, nunca altera dados reais e recusa execução em banco com dados não demonstrativos.
 
+**Página de apresentação** — rota pública `/apresentacao` do frontend, acessível sem login, que apresenta o Agenda Viva com chamada, dores, como funciona, recursos, prévia visual da semana, planos, perguntas frequentes, chamada final e rodapé. Os botões `Ver demonstração` e `Entrar` levam à tela de login existente em `/`; as demais telas continuam protegidas.
+
+**WhatsApp da apresentação** — botão `Falar no WhatsApp` da página de apresentação, cujo link é montado por `montarLinkWhatsAppComercial` em `frontend/src/shared/whatsapp.ts` a partir de `VITE_WHATSAPP_NUMERO`; sem número válido, aponta para `#planos` e nunca exibe número fictício.
+
 ## How to use this file
 
 - Define each core entity and the relationships between them (what is distinct from what, and why).

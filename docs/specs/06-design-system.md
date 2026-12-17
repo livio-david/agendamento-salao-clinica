@@ -11,7 +11,8 @@ em verde escuro. A entrega concentra os tokens e componentes visuais em um só l
 serifada nos títulos de tela e na marca, logo SVG próprio da marca **Agenda Viva** e aparência de planner
 na `Agenda` e na `Semana`, aplicando o padrão a todas as telas existentes sem alterar regras de negócio,
 API ou banco. A marca, a tagline e as variantes do logo são detalhadas na
-[spec 08](08-marca-agenda-viva.md).
+[spec 08](08-marca-agenda-viva.md); a página pública de apresentação é detalhada na
+[spec 09](09-tela-apresentacao.md).
 
 ### Scope
 

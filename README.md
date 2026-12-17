@@ -43,7 +43,8 @@ npm --prefix frontend install
 npm --prefix frontend run dev
 ```
 
-Acesse `http://localhost:5173`; a API fica em `http://localhost:8080`. No PowerShell use `$env:OWNER_EMAIL=...`,
+Acesse `http://localhost:5173`; a página pública de apresentação fica em
+`http://localhost:5173/apresentacao` e a API em `http://localhost:8080`. No PowerShell use `$env:OWNER_EMAIL=...`,
 `$env:OWNER_PASSWORD=...`, `mvn.cmd` e `npm.cmd`. O backend não inicia sem `OWNER_EMAIL` e `OWNER_PASSWORD`;
 a senha precisa ter pelo menos 10 caracteres.
 
@@ -82,6 +83,7 @@ commitadas. O Spring Boot lê variáveis do processo, não o arquivo `.env`.
 | `OWNER_PASSWORD` | — (obrigatório) | Senha do dono; mínimo de 10 caracteres |
 | `SESSION_COOKIE_SECURE` | `false` | Marca o cookie de sessão como `Secure`; `true` com HTTPS |
 | `DEMO_SEED` | `false` | Prepara dados fictícios de demonstração ao iniciar; exige banco sem dados reais |
+| `VITE_WHATSAPP_NUMERO` | — (opcional) | Número do botão `Falar no WhatsApp` em `/apresentacao`; vazio aponta para a seção de planos |
 
 ## Dados de demonstração
 
@@ -128,6 +130,17 @@ navegação inferior com alvos de toque de 44px. A tela `Início` funciona como 
 profissional é derivada do seu `id` por `corDoProfissional` em `frontend/src/shared/cores.ts`, sem
 persistência no banco, e aparece nos cards de profissional, na `Agenda` e na `Semana`.
 
+## Página pública de apresentação
+
+A rota `/apresentacao` é pública, acessível sem login e renderiza a apresentação do Agenda Viva com chamada,
+dores, como funciona, recursos, prévia visual própria da semana, planos, perguntas frequentes, chamada final
+e rodapé. Os botões `Ver demonstração` e `Entrar` levam à tela de login existente em `/`; as demais telas
+continuam protegidas. A página não depende da API para aparecer.
+
+O botão `Falar no WhatsApp` usa `VITE_WHATSAPP_NUMERO`, normalizado por `montarLinkWhatsAppComercial` em
+`frontend/src/shared/whatsapp.ts`. Informe apenas dígitos com DDD/DDI (por exemplo, no ambiente ou em
+`frontend/.env`); sem número válido, o botão aponta para a seção de planos e nenhum número é exibido.
+
 ## Verificação
 
 ```bash
@@ -152,4 +165,4 @@ Endpoint de status: `GET http://localhost:8080/api/status` retorna
 
 - [Backlog](docs/backlog/BACKLOG.md) · [Glossário](GLOSSARY.md)
 - [ADR-0001 — Stack](docs/decisions/adr/0001-technology-stack.md) · [ADR-0002 — Exclusão lógica](docs/decisions/adr/0002-exclusao-logica-cadastros.md)
-- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md) · [07](docs/specs/07-dados-demonstracao.md) · [08](docs/specs/08-marca-agenda-viva.md)
+- Specs: [00](docs/specs/00-scaffold.md) · [01](docs/specs/01-cadastros-base.md) · [02](docs/specs/02-expediente-bloqueios.md) · [03](docs/specs/03-agendamentos.md) · [04](docs/specs/04-agenda-semana-whatsapp.md) · [05](docs/specs/05-login-dono.md) · [06](docs/specs/06-design-system.md) · [07](docs/specs/07-dados-demonstracao.md) · [08](docs/specs/08-marca-agenda-viva.md) · [09](docs/specs/09-tela-apresentacao.md)

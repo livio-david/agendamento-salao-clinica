@@ -51,3 +51,13 @@ export function montarLinkWhatsApp(agendamento: AgendamentoParaWhatsApp): string
   const mensagem = montarMensagemWhatsApp(agendamento)
   return `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`
 }
+
+const MENSAGEM_CONTATO = 'Olá! Quero conhecer o Agenda Viva.'
+
+export function montarLinkWhatsAppComercial(numero: string | null | undefined): string | null {
+  const telefone = normalizarTelefoneWhatsApp(numero)
+  if (!telefone) {
+    return null
+  }
+  return `https://wa.me/${telefone}?text=${encodeURIComponent(MENSAGEM_CONTATO)}`
+}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   montarLinkWhatsApp,
+  montarLinkWhatsAppComercial,
   montarMensagemWhatsApp,
   normalizarTelefoneWhatsApp,
 } from '../src/shared/whatsapp.ts'
@@ -43,4 +44,19 @@ test('monta o link do WhatsApp ou retorna null para telefone inválido', () => {
     montarLinkWhatsApp({ ...AGENDAMENTO, clienteTelefone: '123' }),
     null,
   )
+})
+
+test('apresentação: monta link do WhatsApp comercial ou retorna null sem número válido', () => {
+  const mensagem = encodeURIComponent('Olá! Quero conhecer o Agenda Viva.')
+  assert.equal(
+    montarLinkWhatsAppComercial('(11) 98888-1111'),
+    `https://wa.me/5511988881111?text=${mensagem}`,
+  )
+  assert.equal(
+    montarLinkWhatsAppComercial('5511988881111'),
+    `https://wa.me/5511988881111?text=${mensagem}`,
+  )
+  assert.equal(montarLinkWhatsAppComercial(''), null)
+  assert.equal(montarLinkWhatsAppComercial(undefined), null)
+  assert.equal(montarLinkWhatsAppComercial('123'), null)
 })
