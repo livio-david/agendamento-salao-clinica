@@ -26,7 +26,8 @@ const PLANOS: Plano[] = [
     itens: [
       'Até 3 profissionais',
       'Tudo do Essencial',
-      'Página pública e relatórios',
+      'Página pública de agendamento (em breve)',
+      'Relatórios (em breve)',
     ],
   },
   {
@@ -45,7 +46,6 @@ export function SecaoPlanos() {
   return (
     <section className="apresentacao-secao" id="planos" aria-labelledby="titulo-planos">
       <header className="apresentacao-secao-cabecalho">
-        <span className="eyebrow">Planos</span>
         <h2 id="titulo-planos">Um plano para cada tamanho de agenda</h2>
         <p>
           Escolha pelo número de profissionais e pelos recursos que o seu estabelecimento precisa.
@@ -62,7 +62,7 @@ export function SecaoPlanos() {
             }
             key={plano.nome}
           >
-            {plano.destaque && <span className="apresentacao-plano-selo">Mais escolhido</span>}
+            {plano.destaque && <span className="apresentacao-plano-selo">Recomendado</span>}
             <h3>{plano.nome}</h3>
             <p className="apresentacao-plano-preco">
               <strong>{plano.preco}</strong>

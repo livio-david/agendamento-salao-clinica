@@ -90,7 +90,6 @@ export function InicioPage({
     <section className="painel-dia">
       <header className="painel-cabecalho">
         <div>
-          <span className="eyebrow eyebrow-dark">Painel do dia</span>
           <h1>{saudacaoPorHora(hora)}!</h1>
           <p className="painel-data">{formatarDataPainel(agora.data)}</p>
         </div>

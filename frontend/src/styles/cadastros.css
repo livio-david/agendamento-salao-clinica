@@ -25,24 +25,6 @@
   line-height: 1.6;
 }
 
-.eyebrow {
-  display: inline-block;
-  margin-bottom: var(--espaco-3);
-  color: var(--cor-primaria);
-  font-size: var(--texto-xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.eyebrow-dark {
-  color: var(--cor-texto-suave);
-}
-
-.hero .eyebrow {
-  color: var(--cor-destaque);
-}
-
 .cadastro-grid {
   display: grid;
   grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.6fr);

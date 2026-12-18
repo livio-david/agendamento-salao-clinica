@@ -61,17 +61,13 @@ export function PreviaAgenda() {
   return (
     <figure className="apresentacao-previa">
       <div className="apresentacao-previa-topo">
-        <div>
-          <p className="apresentacao-previa-rotulo">Prévia ilustrativa</p>
-          <p className="apresentacao-previa-titulo">Agenda da semana</p>
-        </div>
-        <span className="apresentacao-previa-selo">Visão semanal</span>
+        <p className="apresentacao-previa-titulo">Agenda da semana</p>
       </div>
 
       <div
         className="apresentacao-previa-visual"
         role="img"
-        aria-label="Prévia ilustrativa da agenda semanal com horários coloridos por profissional, um agendamento cancelado riscado e o botão de lembrete de WhatsApp."
+        aria-label="Agenda semanal com horários coloridos por profissional e um agendamento cancelado riscado."
       >
         <div className="apresentacao-previa-cores">
           {PROFISSIONAIS.map((profissional) => (
@@ -115,45 +111,11 @@ export function PreviaAgenda() {
             </div>
           ))}
         </div>
-
-        <div className="apresentacao-previa-rodape">
-          <span className="apresentacao-previa-dica">Lembrete pronto em um clique.</span>
-          <span className="apresentacao-previa-botao">
-            <IconeLembrete />
-            Lembrete
-          </span>
-        </div>
       </div>
 
       <figcaption className="apresentacao-previa-caption">
-        Exemplo de semana organizada por profissional, com cancelamento visível e lembrete pronto.
+        Prévia ilustrativa: exemplo de semana organizada por profissional, com cancelamento visível.
       </figcaption>
     </figure>
-  )
-}
-
-function IconeLembrete() {
-  return (
-    <svg
-      className="apresentacao-previa-icone"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M4 5h16v11H9l-5 4V5z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M8 9h8M8 12h5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
   )
 }

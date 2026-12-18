@@ -198,7 +198,6 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
     <section className="cadastro-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow eyebrow-dark">Agenda diária</span>
           <h1>Agenda</h1>
           <p>
             Selecione o profissional e o dia para consultar, criar e cancelar agendamentos sem

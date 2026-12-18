@@ -89,7 +89,6 @@ export function ProfissionaisPage() {
     <section className="cadastro-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow eyebrow-dark">Cadastros base</span>
           <h1>Profissionais</h1>
           <p>
             Cadastre quem atende no estabelecimento. Na v1, todo profissional pode realizar

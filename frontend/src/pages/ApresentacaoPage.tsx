@@ -15,9 +15,19 @@ type LinkEntrarProps = {
   children: ReactNode
 }
 
+type LinkWhatsAppProps = {
+  className: string
+  href: string
+}
+
+type AcoesChamadaProps = {
+  linkWhatsApp: string | null
+  onEntrar: () => void
+}
+
 const LINKS_TOPO = [
-  { href: '#recursos', rotulo: 'Recursos' },
   { href: '#como-funciona', rotulo: 'Como funciona' },
+  { href: '#recursos', rotulo: 'Recursos' },
   { href: '#planos', rotulo: 'Planos' },
   { href: '#perguntas', rotulo: 'Perguntas' },
 ]
@@ -115,6 +125,39 @@ function LinkEntrar({ className, onEntrar, children }: LinkEntrarProps) {
   )
 }
 
+function LinkWhatsApp({ className, href }: LinkWhatsAppProps) {
+  return (
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar no WhatsApp em nova aba"
+    >
+      Falar no WhatsApp
+    </a>
+  )
+}
+
+function AcoesChamada({ linkWhatsApp, onEntrar }: AcoesChamadaProps) {
+  return (
+    <div className="apresentacao-acoes">
+      {linkWhatsApp ? (
+        <>
+          <LinkWhatsApp className="button button-primary" href={linkWhatsApp} />
+          <LinkEntrar className="button button-secondary" onEntrar={onEntrar}>
+            Entrar
+          </LinkEntrar>
+        </>
+      ) : (
+        <LinkEntrar className="button button-primary" onEntrar={onEntrar}>
+          Entrar
+        </LinkEntrar>
+      )}
+    </div>
+  )
+}
+
 export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
   const linkWhatsApp = montarLinkWhatsAppComercial(import.meta.env.VITE_WHATSAPP_NUMERO)
   const anoAtual = new Date().getFullYear()
@@ -135,9 +178,13 @@ export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
             ))}
           </nav>
 
-          <LinkEntrar className="button button-primary apresentacao-topo-cta" onEntrar={onEntrar}>
-            Ver demonstração
-          </LinkEntrar>
+          {linkWhatsApp ? (
+            <LinkWhatsApp className="button button-primary apresentacao-topo-cta" href={linkWhatsApp} />
+          ) : (
+            <LinkEntrar className="button button-primary apresentacao-topo-cta" onEntrar={onEntrar}>
+              Entrar
+            </LinkEntrar>
+          )}
         </div>
       </header>
 
@@ -150,16 +197,9 @@ export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
             </h1>
             <p className="apresentacao-subtitulo">
               Organize os horários de cada profissional, evite conflito entre clientes e prepare o
-              lembrete de WhatsApp em segundos — sem caderno e sem mensagens espalhadas.
+              lembrete de WhatsApp em segundos — sem mensagens espalhadas.
             </p>
-            <div className="apresentacao-acoes">
-              <LinkEntrar className="button button-primary" onEntrar={onEntrar}>
-                Ver demonstração
-              </LinkEntrar>
-              <LinkEntrar className="button button-secondary" onEntrar={onEntrar}>
-                Entrar
-              </LinkEntrar>
-            </div>
+            <AcoesChamada linkWhatsApp={linkWhatsApp} onEntrar={onEntrar} />
           </div>
 
           <PreviaAgenda />
@@ -167,14 +207,13 @@ export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
 
         <section className="apresentacao-secao" aria-labelledby="titulo-dores">
           <header className="apresentacao-secao-cabecalho">
-            <span className="eyebrow">O problema</span>
             <h2 id="titulo-dores">O dia a dia que trava a agenda</h2>
             <p>Três situações comuns em quem ainda depende de caderno e conversas soltas.</p>
           </header>
 
           <div className="apresentacao-dores">
             {DORES.map((dor) => (
-              <article className="apresentacao-card" key={dor.titulo}>
+              <article className="apresentacao-dor" key={dor.titulo}>
                 <h3>{dor.titulo}</h3>
                 <p>{dor.texto}</p>
               </article>
@@ -188,14 +227,13 @@ export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
           aria-labelledby="titulo-como-funciona"
         >
           <header className="apresentacao-secao-cabecalho">
-            <span className="eyebrow">Como funciona</span>
             <h2 id="titulo-como-funciona">Da organização ao lembrete em três passos</h2>
             <p>Um fluxo simples para o dono do estabelecimento tocar a agenda sem complicação.</p>
           </header>
 
           <ol className="apresentacao-passos">
             {PASSOS.map((passo, indice) => (
-              <li className="apresentacao-card apresentacao-passo" key={passo.titulo}>
+              <li className="apresentacao-passo" key={passo.titulo}>
                 <span className="apresentacao-passo-numero" aria-hidden="true">
                   {indice + 1}
                 </span>
@@ -208,19 +246,18 @@ export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
 
         <section className="apresentacao-secao" id="recursos" aria-labelledby="titulo-recursos">
           <header className="apresentacao-secao-cabecalho">
-            <span className="eyebrow">Recursos</span>
             <h2 id="titulo-recursos">O que você encontra no Agenda Viva</h2>
             <p>Recursos reais do sistema para cuidar da agenda de ponta a ponta.</p>
           </header>
 
-          <div className="apresentacao-recursos">
+          <ul className="apresentacao-recursos">
             {RECURSOS.map((recurso) => (
-              <article className="apresentacao-card" key={recurso.titulo}>
+              <li className="apresentacao-recurso" key={recurso.titulo}>
                 <h3>{recurso.titulo}</h3>
                 <p>{recurso.texto}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <SecaoPlanos />
@@ -229,38 +266,29 @@ export function ApresentacaoPage({ onEntrar }: ApresentacaoPageProps) {
 
         <section className="apresentacao-final" aria-labelledby="titulo-chamada-final">
           <div>
-            <span className="eyebrow">Comece agora</span>
             <h2 id="titulo-chamada-final">Pronto para deixar a agenda mais viva?</h2>
             <p>
-              Conheça a demonstração e veja como o Agenda Viva organiza a semana do seu salão,
-              barbearia ou clínica.
+              Veja como o Agenda Viva organiza a semana do seu salão, barbearia ou clínica.
             </p>
           </div>
 
-          <div className="apresentacao-acoes">
-            <LinkEntrar className="button button-primary" onEntrar={onEntrar}>
-              Ver demonstração
-            </LinkEntrar>
-            <LinkEntrar className="button button-secondary" onEntrar={onEntrar}>
-              Entrar
-            </LinkEntrar>
-            <a
-              className="button button-secondary"
-              href={linkWhatsApp ?? '#planos'}
-              aria-label={
-                linkWhatsApp ? 'Falar no WhatsApp em nova aba' : 'Falar no WhatsApp — ver planos'
-              }
-              {...(linkWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              Falar no WhatsApp
-            </a>
-          </div>
+          <AcoesChamada linkWhatsApp={linkWhatsApp} onEntrar={onEntrar} />
         </section>
       </main>
 
       <footer className="apresentacao-rodape">
         <div className="apresentacao-rodape-conteudo">
           <Brand exibirTagline />
+          <nav className="apresentacao-rodape-links" aria-label="Navegação do rodapé">
+            {LINKS_TOPO.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.rotulo}
+              </a>
+            ))}
+            <LinkEntrar className="apresentacao-rodape-entrar" onEntrar={onEntrar}>
+              Entrar
+            </LinkEntrar>
+          </nav>
           <p className="apresentacao-rodape-ano">
             © {anoAtual} {NOME_PRODUTO}. Todos os direitos reservados.
           </p>

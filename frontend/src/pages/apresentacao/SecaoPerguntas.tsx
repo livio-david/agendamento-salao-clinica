@@ -12,16 +12,16 @@ const PERGUNTAS = [
   {
     pergunta: 'Meus dados ficam seguros?',
     resposta:
-      'O acesso ao painel é protegido por login com sessão em cookie HttpOnly, proteção CSRF e limite de tentativas.',
+      'Sim. Só quem tem o login do estabelecimento entra no painel, e o sistema bloqueia depois de várias tentativas erradas de senha.',
   },
   {
     pergunta: 'Posso cancelar quando quiser?',
-    resposta: 'Sim. O cancelamento pode ser pedido quando você quiser.',
+    resposta: 'Sim. Para cancelar, é só pedir pelo WhatsApp quando você quiser.',
   },
   {
     pergunta: 'Como funciona o teste?',
     resposta:
-      'Fale com a gente pelo WhatsApp para conhecer a demonstração e combinar o teste para o seu estabelecimento.',
+      'Chame a gente pelo WhatsApp e combinamos o teste do Agenda Viva para o seu estabelecimento.',
   },
 ]
 
@@ -33,7 +33,6 @@ export function SecaoPerguntas() {
       aria-labelledby="titulo-perguntas"
     >
       <header className="apresentacao-secao-cabecalho">
-        <span className="eyebrow">Perguntas</span>
         <h2 id="titulo-perguntas">Dúvidas frequentes</h2>
         <p>Respostas rápidas para decidir com tranquilidade.</p>
       </header>

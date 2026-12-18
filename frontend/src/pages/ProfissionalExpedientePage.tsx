@@ -106,7 +106,6 @@ export function ProfissionalExpedientePage({
     <section className="cadastro-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow eyebrow-dark">Expediente e bloqueios</span>
           <h1>{profissional.nome}</h1>
           <p>
             Defina os turnos semanais de atendimento e os bloqueios pontuais deste profissional.

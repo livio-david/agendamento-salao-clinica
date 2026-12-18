@@ -101,7 +101,6 @@ export function SemanaPage({ onAbrirDia }: SemanaPageProps) {
     <section className="cadastro-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow eyebrow-dark">Agenda semanal</span>
           <h1>Semana</h1>
           <p>
             Visualize os agendamentos da semana por dia e profissional, acompanhe a receita prevista

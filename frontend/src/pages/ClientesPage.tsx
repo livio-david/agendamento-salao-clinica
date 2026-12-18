@@ -35,7 +35,6 @@ export function ClientesPage() {
     <section className="cadastro-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow eyebrow-dark">Cadastros base</span>
           <h1>Clientes</h1>
           <p>
             Registre os clientes atendidos. O telefone será usado para gerar o lembrete de

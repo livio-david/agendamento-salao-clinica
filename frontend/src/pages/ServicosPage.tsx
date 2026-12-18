@@ -41,7 +41,6 @@ export function ServicosPage() {
     <section className="cadastro-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow eyebrow-dark">Cadastros base</span>
           <h1>Serviços</h1>
           <p>
             Defina nome, duração e preço dos serviços oferecidos. A duração será usada pelo
