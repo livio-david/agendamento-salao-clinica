@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   cancelarAgendamento,
   criarAgendamento,
@@ -26,11 +26,15 @@ function montarOpcoes(itens: ItemComNome[], rotuloVazio: string) {
   return [...vazio, ...itens.map((item) => ({ valor: String(item.id), rotulo: item.nome }))]
 }
 
+export type FocoAgenda = 'formulario' | 'lista'
+export const ID_LISTA_AGENDA = 'agenda-lista'
+
 type AgendaPageProps = {
-  contextoInicial?: { data: string; profissionalId: string | null; focarFormulario?: boolean }
+  contextoInicial?: { data: string; profissionalId: string | null; foco?: FocoAgenda }
 }
 
 export function AgendaPage({ contextoInicial }: AgendaPageProps) {
+  const listaRef = useRef<HTMLDivElement>(null)
   const [profissionais, setProfissionais] = useState<Profissional[]>([])
   const [servicos, setServicos] = useState<Servico[]>([])
   const [clientes, setClientes] = useState<Cliente[]>([])
@@ -102,6 +106,18 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
   useEffect(() => {
     void carregarAgendamentos()
   }, [carregarAgendamentos])
+
+  useEffect(() => {
+    if (contextoInicial?.foco !== 'lista') {
+      return
+    }
+    const lista = listaRef.current
+    if (!lista) {
+      return
+    }
+    lista.scrollIntoView({ block: 'start' })
+    lista.focus({ preventScroll: true })
+  }, [contextoInicial?.foco])
 
   const profissionalSelecionado = profissionais.find(
     (profissional) => String(profissional.id) === profissionalId,
@@ -240,7 +256,7 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
         {carregandoOpcoes && <p className="empty-state empty-state-inline">Carregando opções...</p>}
       </div>
 
-      <div className="cadastro-grid">
+      <div className="cadastro-grid agenda-grid">
         <CadastroForm
           titulo="agendamento"
           editando={false}
@@ -258,7 +274,7 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
             onChange={(valor) => setCampo('servicoId', valor)}
             error={errosCampo.servicoId}
             required
-            autoFocus={contextoInicial?.focarFormulario}
+            autoFocus={contextoInicial?.foco === 'formulario'}
           />
           <FormField
             label="Cliente"
@@ -281,7 +297,12 @@ export function AgendaPage({ contextoInicial }: AgendaPageProps) {
           />
         </CadastroForm>
 
-        <div className="cadastro-list">
+        <div
+          className="cadastro-list agenda-lista"
+          id={ID_LISTA_AGENDA}
+          ref={listaRef}
+          tabIndex={-1}
+        >
           <h2>Agendamentos do dia</h2>
           <AgendaTable
             data={data}

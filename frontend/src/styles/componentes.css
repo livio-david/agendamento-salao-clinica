@@ -147,3 +147,11 @@
 .agenda-filtros .empty-state {
   margin-top: var(--espaco-3);
 }
+
+.cor-profissional {
+  flex: 0 0 var(--espaco-2);
+  width: var(--espaco-2);
+  height: var(--espaco-2);
+  border-radius: 50%;
+  background: var(--cor-profissional, var(--cor-borda-forte));
+}

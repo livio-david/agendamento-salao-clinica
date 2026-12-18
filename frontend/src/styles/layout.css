@@ -255,26 +255,22 @@
   }
 
   .main-nav {
-    grid-template-columns: repeat(6, minmax(62px, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: var(--espaco-1);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .main-nav::-webkit-scrollbar {
-    display: none;
   }
 
   .nav-button {
     justify-content: center;
-    min-width: 44px;
-    min-height: 52px;
+    min-width: 0;
+    min-height: var(--altura-toque);
     padding: var(--espaco-1);
     border-radius: var(--raio-sm);
-    font-size: 0.68rem;
+    font-size: var(--texto-xs);
     line-height: 1.15;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   .mobile-topbar {

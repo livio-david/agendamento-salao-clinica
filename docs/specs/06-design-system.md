@@ -20,8 +20,8 @@ In scope:
 - Tokens de tema em `frontend/src/styles/tema.css`: paleta definitiva, tipografia do sistema, espaçamento,
   raios de canto, sombras, foco, largura de layout e movimento.
 - Shell responsivo: barra lateral grafite no desktop com a marca Agenda Viva, navegação, e-mail do dono e
-  botão `Sair`; no celular, cabeçalho compacto com a marca e navegação inferior grafite com alvos de toque
-  de pelo menos 44px.
+  botão `Sair`; no celular, cabeçalho compacto com a marca e navegação inferior grafite com os seis itens
+  visíveis ao mesmo tempo, alvos de toque de pelo menos 44px e rótulos que podem quebrar em duas linhas.
 - Componentes visuais reutilizáveis: botões principal, secundário, perigo e desabilitado; campos com rótulo,
   erro e foco visível; cards, tabelas/listas, etiquetas `AGENDADO`/`CANCELADO` e estados vazios escritos.
 - Aplicação da identidade nas telas `Início`, `Profissionais`, `Expediente`, `Serviços`, `Clientes`,
@@ -65,8 +65,11 @@ Out of scope (não fazer nesta fatia):
      `Início`, `Agenda`, `Semana`, `Profissionais`, `Serviços` e `Clientes`, o e-mail do dono e o botão
      `Sair`.
    - O item ativo da navegação usa fundo lima com texto escuro `#1A2E05`.
-   - Em largura de celular, a barra lateral vira navegação inferior grafite fixa, com alvos de toque de pelo
-     menos 44px de altura, e o topo exibe marca, e-mail e `Sair`.
+   - Em largura de celular (`<= 860px`), a barra lateral vira navegação inferior grafite fixa, com os seis
+     itens (`Início`, `Agenda`, `Semana`, `Profissionais`, `Serviços`, `Clientes`) visíveis ao mesmo tempo,
+     sem rolagem horizontal escondida e sem item cortado. Cada alvo tem pelo menos 44px de altura e largura,
+     os rótulos têm pelo menos 0,72rem e podem quebrar em duas linhas em vez de usar `nowrap`; o item ativo
+     fica claramente marcado em lima. O topo exibe marca, e-mail e `Sair`.
    - O conteúdo principal mantém margem inferior para não ficar sob a navegação inferior.
 
 3. **Botões, campos e etiquetas:**
@@ -99,8 +102,21 @@ Out of scope (não fazer nesta fatia):
      hora local; em outro dia, a linha não aparece.
    - O dia atual na grade semanal é destacado por borda/marca visual com rótulo `Hoje`.
    - Agendamentos `CANCELADO` continuam visíveis, com conteúdo riscado e apagado e etiqueta de status.
-   - Horários dos cards são legíveis e destacados. Em largura de celular, a grade semanal empilha os dias
-     em uma coluna, sem cards cortados.
+   - Na `Agenda`, em largura de celular (`<= 860px`), cada agendamento é exibido em cartão no mesmo padrão
+     visual do painel do dia do `Início`: horário em destaque, cliente com iniciais, serviço, profissional
+     com sua cor e etiqueta de status. `WhatsApp` e `Cancelar` ficam sempre visíveis e tocáveis (44px), nunca
+     fora da tela; nomes longos de cliente ou serviço quebram linha sem estourar o cartão; cancelados
+     continuam riscados e apagados. No desktop, a tabela existente permanece como está.
+   - Em largura de celular (`<= 860px`), a lista `Agendamentos do dia` aparece antes do formulário
+     `Novo agendamento`; no desktop o formulário e a lista continuam lado a lado.
+   - Os atalhos do `Início` abrem a `Agenda` já posicionada no destino: `Agenda` e o item `Agenda` da
+     navegação levam à lista de horários (âncora ou foco na seção), enquanto `Novo agendamento` leva ao
+     formulário com foco no primeiro campo. `Semana` permanece como está.
+   - Horários dos cards são legíveis e destacados. Em largura de celular (`<= 860px`), a grade semanal
+     empilha os dias em uma coluna, sem cards cortados ou rolagem horizontal escondida, mantendo o dia atual
+     destacado com `Hoje`. Em larguras intermediárias (`<= 1240px`) a grade pode usar duas colunas; em
+     notebook de 1366px os sete dias (segunda a domingo) cabem inteiros na mesma linha, sem rolagem
+     horizontal sem indicação.
 
 6. **Detalhe de marca único:**
    - Cada título de tela exibe uma linha fina lima sob o título.
@@ -148,7 +164,14 @@ Não há mudança de contrato de API. Contrato visual e de apresentação:
 - Agendamento `CANCELADO` na `Semana` e na `Agenda` → registro permanece com faixa de cor, conteúdo
   riscado/apagado e etiqueta.
 - Backend indisponível → faixas de erro existentes continuam visíveis e estilizadas, sem quebrar o layout.
-- Tela estreita (celular) → navegação inferior com alvos de toque de 44px e grade semanal em coluna única.
+- Tela estreita (celular) → navegação inferior com os seis itens visíveis simultaneamente, sem rolagem
+  horizontal escondida, alvos de toque de 44px e rótulos quebrando em até duas linhas; `Agenda` em cartões
+  com `WhatsApp` e `Cancelar` visíveis e tocáveis; grade semanal em coluna única.
+- Nome de cliente, serviço ou profissional muito comprido na `Agenda` em cartão ou na `Semana` → quebra
+  linha dentro do cartão sem estourar a largura nem gerar rolagem horizontal.
+- Notebook de 1366px na `Semana` → os sete dias cabem na largura disponível sem rolagem horizontal.
+- Atalho `Agenda` do `Início` ou item `Agenda` da navegação em tela estreita → lista de horários visível
+  imediatamente, sem rolar; atalho `Novo agendamento` → formulário visível com foco no primeiro campo.
 - Preferência por movimento reduzido → transições praticamente instantâneas.
 
 ### Acceptance criteria
@@ -161,8 +184,9 @@ Não há mudança de contrato de API. Contrato visual e de apresentação:
   importado antes dos outros CSS no `main.tsx` e não há `@import`/`url()` de fonte externa.
 - AC-3: em viewport desktop (`>= 861px`), o app autenticado exibe barra lateral grafite com marca serifada,
   os seis itens de navegação, e-mail e botão `Sair`, com o item ativo em lima e texto escuro; em viewport
-  de celular (`<= 860px`), a navegação fica na parte inferior grafite com alvos de pelo menos 44px e o topo
-  exibe marca, e-mail e `Sair`.
+  de celular (`<= 860px`), a navegação fica na parte inferior grafite com os seis itens visíveis ao mesmo
+  tempo, sem rolagem horizontal nem item cortado, rótulos de pelo menos 0,72rem podendo quebrar em duas
+  linhas, alvos de pelo menos 44px e item ativo em lima; o topo exibe marca, e-mail e `Sair`.
 - AC-4: botões principal (verde escuro com texto branco), secundário, perigo discreto e desabilitado; campos
   com rótulo/erro/foco lime; cards brancos com borda fina, canto máximo 8px e sombra mínima; tabelas e
   etiquetas `AGENDADO`/`CANCELADO` pequenas usam os tokens e aparecem em todas as telas existentes.
@@ -173,11 +197,16 @@ Não há mudança de contrato de API. Contrato visual e de apresentação:
   contextuais; `AgendaTable` sem registros e dias vazios da `SemanaGrade` exibem
   `Nenhum agendamento nesta {dia}.`.
 - AC-7: `SemanaGrade` aplica a cor de `corDoProfissional(agendamento.profissionalId)` aos cards e ao círculo
-  de iniciais, destaca o dia atual com o rótulo `Hoje`, mantém `CANCELADO` riscado/apagado e visível e
-  empilha os dias em uma coluna em largura de celular.
+  de iniciais, destaca o dia atual com o rótulo `Hoje`, mantém `CANCELADO` riscado/apagado e visível, exibe
+  de segunda a domingo sem rolagem horizontal em 1366px e empilha os dias em uma coluna em largura de
+  celular (`<= 860px`), sem rolagem horizontal escondida; nomes longos quebram linha sem estourar o cartão.
 - AC-8: `AgendaTable` aplica a cor de `corDoProfissional(agendamento.profissionalId)` às linhas e ao círculo
   de iniciais, mostra o horário grande alinhado à esquerda, exibe a linha do "agora" em lima somente quando
-  `data` é o dia local atual e mantém `Essa semana` inalterado em `SemanaPage`.
+  `data` é o dia local atual e mantém `Essa semana` inalterado em `SemanaPage`; em largura de celular
+  (`<= 860px`) substitui a tabela por cartões no padrão do painel do dia do `Início` (horário em destaque,
+  cliente com iniciais, serviço, profissional com sua cor e etiqueta de status), com `WhatsApp` e
+  `Cancelar` sempre visíveis e tocáveis (44px), nomes longos quebrando linha sem estourar o cartão e
+  cancelados riscados; no desktop a tabela permanece como está.
 - AC-9: todos os títulos de tela (`h1`) e a marca usam a pilha serifada do sistema e exibem a linha fina
   lima sob o título; não há gradientes, vidro fosco nem fonte externa.
 - AC-10: estilos de foco visível existem para controles interativos; `prefers-reduced-motion` está tratado;
@@ -185,6 +214,10 @@ Não há mudança de contrato de API. Contrato visual e de apresentação:
 - AC-11: nenhum arquivo de backend, migration ou contrato de API foi alterado; `README.md`, backlog e
   `GLOSSARY.md` apontam para o novo padrão quando aplicável.
 - AC-12: `npm.cmd test --prefix frontend` e `npm.cmd run build --prefix frontend` passam sem erros.
+- AC-13: em largura de celular (`<= 860px`), a `AgendaPage` renderiza a lista `Agendamentos do dia` antes
+  do formulário `Novo agendamento`; o atalho `Agenda` do `Início` e o item `Agenda` da navegação posicionam
+  a tela na lista (âncora ou foco), enquanto `Novo agendamento` posiciona no formulário com foco no primeiro
+  campo; no desktop o layout lado a lado permanece, `Semana` continua igual e `Essa semana` não muda.
 
 ### Verification commands
 

@@ -222,6 +222,121 @@
   gap: var(--espaco-2);
 }
 
+.agenda-cartoes {
+  display: none;
+}
+
+.agenda-cartao {
+  display: grid;
+  gap: var(--espaco-3);
+  min-width: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-left: var(--espaco-1) solid var(--cor-profissional, var(--cor-borda-forte));
+  border-radius: var(--raio-md);
+  background: var(--cor-fundo);
+}
+
+.agenda-cartao-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+}
+
+.agenda-cartao-horario {
+  display: grid;
+  gap: var(--espaco-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda-cartao-horario strong {
+  font-size: var(--texto-lg);
+  line-height: 1.1;
+}
+
+.agenda-cartao-horario span {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.agenda-cartao-info {
+  display: grid;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.agenda-cartao-cliente {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.agenda-cartao-cliente-nome {
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.agenda-cartao-detalhe,
+.agenda-cartao-profissional {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.agenda-cartao-profissional {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.agenda-cartao-profissional-nome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.agenda-cartao-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.agenda-cartao-acoes > .button,
+.agenda-cartao-acoes > .whatsapp-acao {
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+
+.agenda-cartao-acoes .whatsapp-aviso {
+  max-width: 100%;
+}
+
+.agenda-cartao-cancelado {
+  background: var(--cor-superficie-suave);
+}
+
+.agenda-cartao-cancelado .agenda-cartao-horario strong,
+.agenda-cartao-cancelado .agenda-cartao-horario span,
+.agenda-cartao-cancelado .agenda-cartao-cliente-nome,
+.agenda-cartao-cancelado .agenda-cartao-detalhe,
+.agenda-cartao-cancelado .agenda-cartao-profissional-nome {
+  color: var(--cor-texto-suave);
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.agenda-cartao-cancelado .cor-profissional {
+  opacity: 0.65;
+}
+
 @media (max-width: 860px) {
   .cadastro-grid,
   .agenda-filtros-grid {
@@ -231,5 +346,22 @@
   .cadastro-form,
   .cadastro-list {
     padding: var(--espaco-5);
+  }
+
+  .agenda-tabela-desktop {
+    display: none;
+  }
+
+  .agenda-cartoes {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+
+  .agenda-grid > .cadastro-list {
+    order: -1;
+  }
+
+  .agenda-lista {
+    scroll-margin-top: calc(var(--altura-toque) + var(--espaco-6));
   }
 }

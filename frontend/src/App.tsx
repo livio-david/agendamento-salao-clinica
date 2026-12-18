@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AgendaPage } from './pages/AgendaPage'
+import { AgendaPage, ID_LISTA_AGENDA, type FocoAgenda } from './pages/AgendaPage'
 import { ApresentacaoPage } from './pages/ApresentacaoPage'
 import { ClientesPage } from './pages/ClientesPage'
 import { InicioPage } from './pages/InicioPage'
@@ -23,7 +23,7 @@ type Visualizacao =
 type ContextoAgenda = {
   data: string
   profissionalId: string | null
-  focarFormulario?: boolean
+  foco?: FocoAgenda
   chave: number
 }
 type EstadoAutenticacao = 'verificando' | 'autenticado' | 'anonimo'
@@ -93,7 +93,34 @@ export default function App() {
     return () => window.removeEventListener(EVENTO_NAO_AUTENTICADO, aoExpirarSessao)
   }, [])
 
+  function focarListaAgenda() {
+    const lista = document.getElementById(ID_LISTA_AGENDA)
+    if (!(lista instanceof HTMLElement)) {
+      return
+    }
+    lista.scrollIntoView({ block: 'start' })
+    lista.focus({ preventScroll: true })
+  }
+
+  function abrirAgendaLista() {
+    setContextoAgenda({
+      data: dataLocalHoje(),
+      profissionalId: null,
+      foco: 'lista',
+      chave: Date.now(),
+    })
+    setVisualizacao('agenda')
+  }
+
   function navegar(destino: Visualizacao) {
+    if (destino === 'agenda') {
+      if (visualizacao === 'agenda') {
+        focarListaAgenda()
+        return
+      }
+      abrirAgendaLista()
+      return
+    }
     setContextoAgenda(null)
     setVisualizacao(destino)
   }
@@ -111,7 +138,7 @@ export default function App() {
     setContextoAgenda({
       data: dataLocalHoje(),
       profissionalId: null,
-      focarFormulario: true,
+      foco: 'formulario',
       chave: Date.now(),
     })
     setVisualizacao('agenda')

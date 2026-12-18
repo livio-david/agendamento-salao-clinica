@@ -70,8 +70,10 @@ export function SemanaGrade({ dias, agendamentos, onAbrirDia }: SemanaGradeProps
                       </div>
                       <p className="semana-card-detalhe">{agendamento.servicoNome}</p>
                       <p className="semana-card-detalhe semana-card-profissional">
-                        <span className="semana-card-cor" aria-hidden="true" />
-                        {agendamento.profissionalNome}
+                        <span className="cor-profissional" aria-hidden="true" />
+                        <span className="semana-card-profissional-nome">
+                          {agendamento.profissionalNome}
+                        </span>
                       </p>
                     </div>
                     <div className="semana-card-acoes">
