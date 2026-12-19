@@ -2,6 +2,36 @@
 
 **Seu salão com a agenda sempre viva.** Sistema web para salões, barbearias e clínicas gerenciarem profissionais, serviços, clientes e agendamentos sem conflito de horário, com geração de lembrete para WhatsApp.
 
+## Capturas de tela
+
+<img src="docs/capturas/07-apresentacao-desktop.png" alt="Página de apresentação no computador" width="900" />
+
+Página de apresentação com prévia da semana organizada por profissional.
+
+<img src="docs/capturas/01-apresentacao-celular.png" alt="Página de apresentação no celular" width="280" />
+
+Apresentação no celular.
+
+<img src="docs/capturas/02-inicio-celular.png" alt="Painel do dia no celular" width="280" />
+
+Painel do dia no celular: agendamentos de hoje, próximo cliente e receita prevista.
+
+<img src="docs/capturas/03-agenda-celular.png" alt="Agenda do dia no celular" width="280" />
+
+Agenda do dia em cartões no celular, com lembrete por WhatsApp e cancelamento em um toque. O cancelado continua visível, riscado, e libera o horário.
+
+<img src="docs/capturas/04a-semana-resumo-celular.png" alt="Resumo da semana no celular" width="280" /> <img src="docs/capturas/04b-semana-cartoes-celular.png" alt="Cartões da semana no celular" width="280" />
+
+Semana no celular: resumo com receita prevista e dias empilhados. Cada cor é um profissional; profissionais diferentes atendem ao mesmo tempo sem conflito, porque são agendas separadas. O sistema só bloqueia colisão do mesmo profissional.
+
+<img src="docs/capturas/05-novo-agendamento-celular.png" alt="Novo agendamento no celular" width="280" />
+
+Novo agendamento aberto direto pelo atalho do Início.
+
+<img src="docs/capturas/06-semana-desktop.png" alt="Semana completa no computador" width="900" />
+
+Semana completa no computador, os 7 dias lado a lado sem rolagem lateral.
+
 ## Objetivo
 
 Evitar sobreposição de agendamentos por profissional, respeitar expediente e bloqueios e oferecer uma visão diária e semanal para o dono do estabelecimento. O projeto é construído em fatias incrementais e testáveis, com foco em um código que o desenvolvedor consiga explicar e defender.
